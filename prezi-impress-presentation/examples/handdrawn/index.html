@@ -406,7 +406,7 @@
       p.setAttribute('stroke-dasharray', l.isMain ? '14 6 4 9 18 6' : '2 8');
       p.setAttribute('stroke-linecap', 'round');
       svg.appendChild(p);
-      return { p, isMain };
+      return { p, isMain: l.isMain };
     });
     document.body.appendChild(svg);
 
