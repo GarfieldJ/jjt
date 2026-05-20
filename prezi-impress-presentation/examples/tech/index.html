@@ -203,6 +203,26 @@
   #flow-path { transition: opacity .4s; }
   body.free-mode #flow-path { opacity: 0.85; }
   body.script-mode #flow-path { display: none; }
+
+  /* subnode（文字卡，无图） */
+  .step.subnode { width: 360px !important; height: 240px !important; }
+  .step.subnode .node img { display: none; }
+  .step.subnode .node {
+    background: var(--bg-2, var(--bg)) !important;
+    border: 2px solid var(--accent) !important;
+    border-radius: 14px !important;
+    clip-path: none !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 0 1px var(--accent) !important;
+  }
+  .step.subnode .node::before, .step.subnode .node::after { display: none !important; }
+  .step.subnode .text { padding: 24px 28px !important; justify-content: center !important; align-items: flex-start !important; }
+  .step.subnode .tag { font-size: 12px !important; margin-bottom: 4px !important; letter-spacing: 2px !important; }
+  .step.subnode .title { font-size: 26px !important; line-height: 1.1 !important; margin-bottom: 4px !important; letter-spacing: 1px !important; }
+  .step.subnode .body, .step.subnode .deco-corner { display: none !important; }
+  .step.subnode .node { animation: subFade .8s ease-out backwards !important; }
+  @keyframes subFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  body.script-mode #flow-path { display: none; }
+  body.in-overview #flow-path { display: block !important; opacity: 0.85 !important; }
 </style>
 </head>
 <body>
@@ -217,76 +237,135 @@
 
 <div id="canvas-stage"><div id="impress" data-transition-duration="1400"
      data-width="1100" data-height="700" data-perspective="1500">
-
   <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
-      <div class="deco-corner deco-tl">// SYSTEM/CORE</div>
-      <div class="deco-corner deco-bl">[ INIT 0×7F·OK ]</div>
       <div class="text">
-        <p class="tag">DATA · UNIVERSE</p>
-        <h1 class="title">数据<br>宇宙</h1>
-        <p class="body">从存储到智能，<br>四个节点连接整个系统。</p>
+        <p class="tag">overview</p>
+        <h1 class="title">数据宇宙</h1>
+        <p class="body">五个章节 · 十个子节点。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+  <div id="ch1" class="step" data-x="0" data-y="-2200" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch1.jpg" alt="">
-      <div class="deco-corner deco-tl">// 01·STORAGE</div>
       <div class="text">
-        <p class="tag">NODE · 01</p>
+        <p class="tag">№ 01</p>
         <h1 class="title">数据中心</h1>
-        <p class="body">PB 级存储，毫秒级响应。每一次查询都是一次城市级的能耗。</p>
+        <p class="body">毫秒级响应，城市级能耗。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·1</p>
+      <h1 class="title">PB 级存储</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·2</p>
+      <h1 class="title">毫秒响应</h1>
+    </div></div>
+  </div>
+  <div id="ch2" class="step" data-x="-2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch2.jpg" alt="">
-      <div class="deco-corner deco-tl">// 02·NETWORK</div>
       <div class="text">
-        <p class="tag">NODE · 02</p>
+        <p class="tag">№ 02</p>
         <h1 class="title">网络拓扑</h1>
-        <p class="body">每个节点都是一个故事，每条边都是一次握手。</p>
+        <p class="body">节点是故事，边是握手。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="-3159" data-y="-2002" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·1</p>
+      <h1 class="title">边缘节点</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-3728" data-y="-294" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·2</p>
+      <h1 class="title">握手协议</h1>
+    </div></div>
+  </div>
+  <div id="ch3" class="step" data-x="2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch3.jpg" alt="">
-      <div class="deco-corner deco-tl">// 03·INSIGHT</div>
       <div class="text">
-        <p class="tag">NODE · 03</p>
+        <p class="tag">№ 03</p>
         <h1 class="title">实时洞察</h1>
-        <p class="body">数百个指标，仪表盘上跳动。决策者在三秒内做出选择。</p>
+        <p class="body">三秒内做出选择。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="3728" data-y="-294" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·1</p>
+      <h1 class="title">仪表盘</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3159" data-y="-2002" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·2</p>
+      <h1 class="title">三秒决策</h1>
+    </div></div>
+  </div>
+  <div id="ch4" class="step" data-x="-2200" data-y="1500" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch4.jpg" alt="">
-      <div class="deco-corner deco-tl">// 04·INTELLIGENCE</div>
       <div class="text">
-        <p class="tag">NODE · 04</p>
+        <p class="tag">№ 04</p>
         <h1 class="title">智能涌现</h1>
-        <p class="body">十亿参数的神经网络，把混沌的数据折叠成意义。</p>
+        <p class="body">把混沌折成意义。</p>
       </div>
     </div>
   </div>
-
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
-
+    <div class="step subnode" data-x="-3616" data-y="1376" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·1</p>
+      <h1 class="title">神经网络</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-2602" data-y="2863" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·2</p>
+      <h1 class="title">参数十亿</h1>
+    </div></div>
+  </div>
+  <div id="ch5" class="step" data-x="2200" data-y="1500" data-scale="1.0" data-parent="hub">
+    <div class="node">
+      <img src="ch5.jpg" alt="">
+      <div class="text">
+        <p class="tag">№ 05</p>
+        <h1 class="title">量子前沿</h1>
+        <p class="body">未来由我们的实验先验。</p>
+      </div>
+    </div>
+  </div>
+    <div class="step subnode" data-x="2602" data-y="2863" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·1</p>
+      <h1 class="title">叠加态</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3616" data-y="1376" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·2</p>
+      <h1 class="title">纠缠传输</h1>
+    </div></div>
+  </div>
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
 </div></div>
 
 <script src="impress.js"></script>
 <script src="panzoom.min.js"></script>
 <script>
   impress().init();
+  // default to overview so first paint shows the whole deck thumbnail
+  requestAnimationFrame(() => impress().goto(document.getElementById('overview'), 0));
   (function buildFlowPath() {
     const NS = 'http://www.w3.org/2000/svg';
     const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
@@ -337,7 +416,8 @@
   function attachPanzoom(){ pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true }); }
   function ripple(x,y){ const el=document.createElement('div'); el.className='ripple'; el.style.left=x+'px'; el.style.top=y+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); }
   function modeFlash(){ const f=document.getElementById('mode-flash'); f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire'); }
-  function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
+  function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+  document.body.classList.add('in-overview'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
   function enterScript(stepEl){ if(pz){pz.dispose();pz=null;} stage.style.transform=''; stage.style.transformOrigin=''; stage.style.transition=''; document.body.classList.remove('free-mode'); document.body.classList.add('script-mode'); hintFree.style.display='none'; hintScript.style.display='inline'; mode='script'; modeFlash(); if(stepEl) impress().goto(stepEl,0); }
   attachPanzoom(); document.body.classList.add('free-mode');
   let lastTapTime=0,lastTapStep=null,downX=0,downY=0,downTime=0,isDragging=false;

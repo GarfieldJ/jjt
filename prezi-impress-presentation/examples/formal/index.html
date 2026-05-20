@@ -178,6 +178,26 @@
   #flow-path { transition: opacity .4s; }
   body.free-mode #flow-path { opacity: 0.5; }
   body.script-mode #flow-path { display: none; }
+
+  /* subnode（文字卡，无图） */
+  .step.subnode { width: 360px !important; height: 240px !important; }
+  .step.subnode .node img { display: none; }
+  .step.subnode .node {
+    background: var(--bg-2, var(--bg)) !important;
+    border: 2px solid var(--accent) !important;
+    border-radius: 14px !important;
+    clip-path: none !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 0 1px var(--accent) !important;
+  }
+  .step.subnode .node::before, .step.subnode .node::after { display: none !important; }
+  .step.subnode .text { padding: 24px 28px !important; justify-content: center !important; align-items: flex-start !important; }
+  .step.subnode .tag { font-size: 12px !important; margin-bottom: 4px !important; letter-spacing: 2px !important; }
+  .step.subnode .title { font-size: 26px !important; line-height: 1.1 !important; margin-bottom: 4px !important; letter-spacing: 1px !important; }
+  .step.subnode .body, .step.subnode .deco-corner { display: none !important; }
+  .step.subnode .node { animation: subFade .8s ease-out backwards !important; }
+  @keyframes subFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  body.script-mode #flow-path { display: none; }
+  body.in-overview #flow-path { display: block !important; opacity: 0.85 !important; }
 </style>
 </head>
 <body>
@@ -191,85 +211,135 @@
 
 <div id="canvas-stage"><div id="impress" data-transition-duration="1400"
      data-width="1100" data-height="700" data-perspective="1500">
-
   <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
-      <div class="deco-corner deco-tl">FY24 Q3</div>
-      <div class="deco-corner deco-tr">CONFIDENTIAL</div>
       <div class="text">
-        <p class="tag">QUARTERLY BUSINESS REVIEW</p>
+        <p class="tag">overview</p>
         <h1 class="title">Q3 业务回顾</h1>
-        <p class="body">本季度核心结论、关键指标变化、业务进展与下季度规划。</p>
-        <div class="metric">
-          <span><b>+28%</b><small>Revenue YoY</small></span>
-          <span><b>+12%</b><small>Active Users</small></span>
-          <span><b>4.6/5</b><small>NPS Score</small></span>
-        </div>
+        <p class="body">五个章节 · 十个子节点。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+  <div id="ch1" class="step" data-x="0" data-y="-2200" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch1.jpg" alt="">
-      <div class="deco-corner deco-tl">SECTION 01</div>
-      <div class="deco-corner deco-tr">FINANCIAL</div>
       <div class="text">
-        <p class="tag">SECTION 01 · GROWTH</p>
+        <p class="tag">№ 01</p>
         <h1 class="title">业绩增长</h1>
-        <p class="body">收入同比 +28%，超出预算 8 个百分点；新业务贡献率达 19%。</p>
+        <p class="body">收入同比 +28%，超预算。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·1</p>
+      <h1 class="title">核心收入</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·2</p>
+      <h1 class="title">新业务</h1>
+    </div></div>
+  </div>
+  <div id="ch2" class="step" data-x="-2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch2.jpg" alt="">
-      <div class="deco-corner deco-tl">SECTION 02</div>
-      <div class="deco-corner deco-tr">OPERATIONS</div>
       <div class="text">
-        <p class="tag">SECTION 02 · ORG</p>
+        <p class="tag">№ 02</p>
         <h1 class="title">组织效率</h1>
-        <p class="body">人均产出环比 +14%，扁平化改组完成；跨团队协作满意度提升至 4.4。</p>
+        <p class="body">扁平化改组完成。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="-3159" data-y="-2002" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·1</p>
+      <h1 class="title">人均产出</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-3728" data-y="-294" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·2</p>
+      <h1 class="title">协作满意度</h1>
+    </div></div>
+  </div>
+  <div id="ch3" class="step" data-x="2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch3.jpg" alt="">
-      <div class="deco-corner deco-tl">SECTION 03</div>
-      <div class="deco-corner deco-tr">GLOBAL</div>
       <div class="text">
-        <p class="tag">SECTION 03 · MARKETS</p>
+        <p class="tag">№ 03</p>
         <h1 class="title">全球扩展</h1>
-        <p class="body">新增 EMEA、APAC 两个区域中心；本地化覆盖 12 国，海外营收占比 23%。</p>
+        <p class="body">本地化覆盖 12 国。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="3728" data-y="-294" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·1</p>
+      <h1 class="title">EMEA</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3159" data-y="-2002" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·2</p>
+      <h1 class="title">APAC</h1>
+    </div></div>
+  </div>
+  <div id="ch4" class="step" data-x="-2200" data-y="1500" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch4.jpg" alt="">
-      <div class="deco-corner deco-tl">SECTION 04</div>
-      <div class="deco-corner deco-tr">ROADMAP</div>
       <div class="text">
-        <p class="tag">SECTION 04 · NEXT</p>
+        <p class="tag">№ 04</p>
         <h1 class="title">Q4 路标</h1>
-        <p class="body">三大里程碑：核心产品 v3.0 GA、企业版上线、年度峰会。预算锁定。</p>
+        <p class="body">三大里程碑锁定。</p>
       </div>
     </div>
   </div>
-
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
-
+    <div class="step subnode" data-x="-3616" data-y="1376" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·1</p>
+      <h1 class="title">产品 GA</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-2602" data-y="2863" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·2</p>
+      <h1 class="title">企业版</h1>
+    </div></div>
+  </div>
+  <div id="ch5" class="step" data-x="2200" data-y="1500" data-scale="1.0" data-parent="hub">
+    <div class="node">
+      <img src="ch5.jpg" alt="">
+      <div class="text">
+        <p class="tag">№ 05</p>
+        <h1 class="title">创新研发</h1>
+        <p class="body">明年的种子今天就要种。</p>
+      </div>
+    </div>
+  </div>
+    <div class="step subnode" data-x="2602" data-y="2863" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·1</p>
+      <h1 class="title">实验室</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3616" data-y="1376" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·2</p>
+      <h1 class="title">孵化项目</h1>
+    </div></div>
+  </div>
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
 </div></div>
 
 <script src="impress.js"></script>
 <script src="panzoom.min.js"></script>
 <script>
   impress().init();
+  // default to overview so first paint shows the whole deck thumbnail
+  requestAnimationFrame(() => impress().goto(document.getElementById('overview'), 0));
 
   (function buildFlowPath() {
     const NS = 'http://www.w3.org/2000/svg';
@@ -329,6 +399,7 @@
   document.addEventListener('impress:stepenter', (e) => {
     const idx = Array.from(stepsOrdered).indexOf(e.target);
     if (idx >= 0) progress.style.width = ((idx+1)/stepsOrdered.length*100) + '%';
+    document.body.classList.toggle('in-overview', e.target.id === 'overview');
   });
 
   const stage = document.getElementById('canvas-stage');
@@ -347,6 +418,7 @@
   function enterFree() {
     if (mode==='free') return; mode='free';
     document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+  document.body.classList.add('in-overview');
     hintScript.style.display='none'; hintFree.style.display='inline';
     stage.style.transform=''; attachPanzoom();
   }

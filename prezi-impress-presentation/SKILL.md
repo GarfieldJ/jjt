@@ -1,41 +1,52 @@
----
-name: "prezi-impress-presentation"
-description: "Build a Prezi-style zooming presentation as a self-contained folder. Mirrors prezi.com's core design pillars: instant prompt→deck, expert outline guidance, \"move in any order\" non-linear nav, multi-source visuals (user uploads / web search / mmx-cli AI), one-click theme swap, optional speaker notes. Default = free mode (drag/wheel zoom). Double-clicking a card snaps instantly to that scene; wheel exits to free."
----
-
 # Prezi-style impress.js + panzoom presentation
 
-Use this skill when the user wants a Prezi-like zooming/rotating slide deck — e.g. "做一个 Prezi"、"配图文 + 阶段进展"、"用 zoom 演示讲一个故事/历史/书"、"non-linear presentation"、"illustrated walkthrough".
+Generate a self-contained Prezi-like zooming/rotating slide deck (single folder, double-click `index.html` to open).
 
-The output is a self-contained folder. Open `index.html` to view.
+**This skill is agent-agnostic.** It runs anywhere an AI agent can:
+- Run shell commands (write files, fetch URLs)
+- Create/edit text files
 
-## Design pillars (mirrored from prezi.com)
+It works on Claude Cowork, OpenClaw, Claude Code, Cursor, Continue, Copilot Chat, or any agent with bash + filesystem.
 
-1. **From idea to deck, effortlessly** — outline-first; user confirms titles before any image work.
-2. **Move in any order** — free mode (mouse drag + wheel zoom) is default. Double-click any step to jump in. Wheel exits.
-3. **Visualize anything** — three image sources: user uploads, vetted web search, or mmx-cli generation.
-4. **Design beautifully** — CSS-variable themes, swap with a single line.
-5. **Expert advice** — optional speaker notes (`S` to toggle in script mode).
-6. **Stand out** — Prezi's signature curved yellow-orange-pink gradient included as a theme.
+## Required capabilities (the host agent must provide)
 
-## Image source strategy (priority order)
+| Capability | Why | Without it |
+|---|---|---|
+| Shell / bash | Write files, fetch CDN, optionally call image gen CLI | Skill cannot run — hard requirement |
+| File write | Build the deck folder | Skill cannot run — hard requirement |
+| Web fetch (curl) | Download impress.js + panzoom.min.js | Bundle the two JS files into the skill folder as a fallback |
 
-The user does NOT have to wait for AI generation if they already have art. Pick per chapter:
+## Optional capabilities (capability discovery)
 
-**1. User-supplied images (highest priority).** If the user has files, just drop them into `outputs/<slug>/` with the agreed names. Skip generation entirely for those chapters.
+Before generating images, **the agent should discover what image-generation tools are available** in the host. In rough preference order:
 
-**2. Web search + visual verification.** When the source material has a canonical look (real places, historical figures, well-known artworks, screenshots of films), prefer searching the web rather than asking AI to imagine:
+1. **A bundled image-gen tool/CLI** the user has installed (e.g. `mmx-cli`, OpenAI `dall-e-3` MCP, Midjourney bridge, Stability tool, FLUX local). Detect via `which` / config / MCP listing.
+2. **An image-gen MCP server** registered in the agent (e.g. `mcp__minimax__text_to_image`, `mcp__openai_image_generation`, etc).
+3. **A vision-capable agent that can generate via its own tool** (Gemini's image generation, etc).
+4. **Web image search** — the agent searches and downloads candidate images, optionally asks user to pick.
+5. **User-supplied images** — agent asks user to drop files into the folder with agreed names.
+6. **Skip images entirely** — render text-only cards in the deck (the templates support this).
+
+The agent should announce *"For images I can use X (detected). Want me to use that, search the web instead, or have you drop your own files?"* and proceed based on user's answer. **mmx-cli is just one example backend** — it is what the original author used; the skill does not require it.
+
+### When to fall back
+- If no image-gen tool found and user can't supply: build with text-only cards. Each theme's HTML has a `subnode` style that already shows text-only nicely. Apply that style to all chapter cards too — the layout still works.
+- If image-gen produces a sensitive-content / RPM error: retry up to 3× with backoff, then skip that one card and continue.
+
+## Required deliverable
+
+A folder structure like:
 ```
-- Use mcp__MiniMax__web_search with image-related query, harvest URLs
-- curl-download candidate images
-- Use mcp__MiniMax__understand_image to verify subject + quality
-- Keep one, discard others
+<topic-slug>/
+  index.html                  # the deck
+  impress.js                  # ~183 KB, downloaded
+  panzoom.min.js              # ~33 KB, downloaded
+  hub.jpg, ch1.jpg, ...       # one per chapter (optional — skip if no image source)
 ```
-This avoids AI hallucinating Totoro into a wrong shape, etc.
 
-**3. mmx-cli AI generation (fallback).** When the topic is abstract/fictional/atmospheric and no canonical image exists. See "Generate illustrations" below.
+The HTML is self-contained: opens by double-clicking, no server needed, no external runtime besides the two bundled JS files.
 
-Always ask the user up-front which mix they want, e.g. *"For this Miyazaki deck I'd like to use real Studio Ghibli stills for the works section, AI for the intro/finale, and ask if you have a portrait of him you'd prefer over a generated one. OK?"*
+---
 
 ## Outline-first workflow (mandatory unless user says otherwise)
 
@@ -70,59 +81,72 @@ outputs/<topic-slug>/
   ...
 ```
 
-## Image acquisition
+## Image acquisition (agent-discoverable)
 
-### Path A — user-supplied
-Just rename to match the agreed scheme:
-```bash
-cp ~/Downloads/totoro.jpg "$OUTDIR/06-totoro.jpg"
-```
+Decide image source FIRST. Order of preference:
 
-### Path B — web search + verify
-```bash
-# 1. Search for image URLs (via MiniMax)
-#    Use mcp__MiniMax__web_search with query like "Princess Mononoke scene high resolution"
+### Path A · user-supplied (zero cost)
+Ask: *"Do you have images you'd like to use? Drop them into `<slug>/` as `hub.jpg`, `ch1.jpg`, ..."* If yes, skip generation.
 
-# 2. Download candidates
-mkdir -p "$OUTDIR/.candidates"
-for url in <urls from step 1>; do
-  curl -sL --max-time 30 "$url" -o "$OUTDIR/.candidates/$(basename "$url")"
-done
-
-# 3. Use mcp__MiniMax__understand_image on each candidate to verify subject + quality.
-#    Keep best, copy to $OUTDIR/<NN>-<scene>.jpg, then rm -rf .candidates
-
-# 4. If web fetch is blocked by allowlist, fall back to Path C (AI gen)
-```
-
-### Path C — mmx-cli generation (default fallback)
-
-Always `--width 2048 --height 1152` (max for image-01). Always parallelize.
+### Path B · agent-bundled image-gen tool
+Detect what the host agent has configured. Example detections:
 
 ```bash
-export PATH=/opt/homebrew/bin:$PATH
-OUTDIR="<absolute path>"
-mkdir -p "$OUTDIR"
-
-STYLE="<one shared style suffix>, ultra detailed"
-
-gen() {
-  local name="$1"; shift
-  local prompt="$1"; shift
-  mmx image generate --prompt "$prompt, $STYLE" \
-    --width 2048 --height 1152 \
-    --out "$OUTDIR/$name.jpg" --response-format base64 \
-    > "$OUTDIR/$name.log" 2>&1 &
-}
-
-gen "00-intro" "scene description"
-# ...
-wait
+# MiniMax mmx-cli
+command -v mmx && mmx auth status >/dev/null 2>&1 && echo "mmx-cli ready"
+# OpenAI via env
+[ -n "$OPENAI_API_KEY" ] && echo "openai ready"
+# Local Stable Diffusion / ComfyUI / FLUX
+curl -sf http://127.0.0.1:7860/sdapi/v1/sd-models >/dev/null 2>&1 && echo "automatic1111 ready"
+curl -sf http://127.0.0.1:8188/system_stats >/dev/null 2>&1 && echo "comfyui ready"
 ```
 
-Set bash `timeout_ms` to 300000 for parallel batches at 2048×1152. After `wait`, grep logs for `"error"`.
+Or just ask the agent's runtime: list available MCP tools / skills, look for ones whose name matches `image|gen|t2i|midjourney|dalle|flux|stable`.
 
-**Prompt rules**: English, lock one STYLE suffix, embed iconic objects, 16:9, ≤ 70 words.
+If found, use it with the theme's **prompt suffix** (see Theme Packs).
+
+Reference invocation patterns (each only ONE of these is needed):
+
+```bash
+# mmx-cli (MiniMax)
+mmx image generate --prompt "$prompt" --width 2048 --height 1152 \
+  --out "$OUT/$name.jpg" --response-format base64
+
+# OpenAI dall-e-3 (curl)
+curl -sS https://api.openai.com/v1/images/generations \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"dall-e-3\",\"prompt\":\"$prompt\",\"size\":\"1792x1024\"}" \
+  | jq -r '.data[0].url' | xargs curl -sS -o "$OUT/$name.jpg"
+
+# Local AUTOMATIC1111
+curl -sS http://127.0.0.1:7860/sdapi/v1/txt2img \
+  -d "{\"prompt\":\"$prompt\",\"width\":1024,\"height\":1024}" \
+  | jq -r '.images[0]' | base64 -d > "$OUT/$name.jpg"
+```
+
+Whichever backend, **parallelize** when possible. Apply 3× retry with exponential backoff for rate-limit errors.
+
+### Path C · web image search + verify
+For canonical subjects (real places, films, historical figures), better than AI gen:
+1. Use agent's web-search tool to find candidate URLs
+2. `curl` download
+3. Use vision tool (if available) to verify subject + quality
+4. Keep best
+
+### Path D · text-only fallback
+If A/B/C all unavailable: every card uses the `subnode` text-only style instead of an image card. The deck still works — flow path, animations, layout are unchanged.
+
+**Always announce path choice up-front.** Don't silently fall back.
+
+### Prompt-writing rules (regardless of backend)
+
+- Always English (style tokens follow English better in most models)
+- Lock one shared **style suffix** per theme (see Theme Packs section)
+- Embed iconic subject objects (cherry blossoms for Kyoto, neon signs for cyberpunk, qipao for vintage Shanghai...)
+- 16:9 if backend supports custom dims; otherwise 1:1 1024×1024
+- ≤ 70 words
+
 
 ## Download impress.js + panzoom
 

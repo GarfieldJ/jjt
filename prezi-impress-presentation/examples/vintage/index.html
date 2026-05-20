@@ -179,6 +179,26 @@
   #flow-path { transition: opacity .4s; }
   body.free-mode #flow-path { opacity: 0.6; }
   body.script-mode #flow-path { display: none; }
+
+  /* subnode（文字卡，无图） */
+  .step.subnode { width: 360px !important; height: 240px !important; }
+  .step.subnode .node img { display: none; }
+  .step.subnode .node {
+    background: var(--bg-2, var(--bg)) !important;
+    border: 2px solid var(--accent) !important;
+    border-radius: 14px !important;
+    clip-path: none !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 0 1px var(--accent) !important;
+  }
+  .step.subnode .node::before, .step.subnode .node::after { display: none !important; }
+  .step.subnode .text { padding: 24px 28px !important; justify-content: center !important; align-items: flex-start !important; }
+  .step.subnode .tag { font-size: 12px !important; margin-bottom: 4px !important; letter-spacing: 2px !important; }
+  .step.subnode .title { font-size: 26px !important; line-height: 1.1 !important; margin-bottom: 4px !important; letter-spacing: 1px !important; }
+  .step.subnode .body, .step.subnode .deco-corner { display: none !important; }
+  .step.subnode .node { animation: subFade .8s ease-out backwards !important; }
+  @keyframes subFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  body.script-mode #flow-path { display: none; }
+  body.in-overview #flow-path { display: block !important; opacity: 0.85 !important; }
 </style>
 </head>
 <body>
@@ -192,76 +212,135 @@
 
 <div id="canvas-stage"><div id="impress" data-transition-duration="1400"
      data-width="1100" data-height="700" data-perspective="1500">
-
   <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
-      <div class="deco-corner deco-tl">·  CIRCA · 1930  ·</div>
-      <div class="deco-corner deco-bl">— 上海 滩 —</div>
       <div class="text">
-        <p class="tag">old shanghai</p>
-        <h1 class="title">老上海<br>·一九三〇·</h1>
-        <p class="body">霓虹、爵士、旗袍。<br>外滩的灯亮起来，<br>故事就开始了。</p>
+        <p class="tag">overview</p>
+        <h1 class="title">老上海 1930</h1>
+        <p class="body">五个章节 · 十个子节点。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+  <div id="ch1" class="step" data-x="0" data-y="-2200" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch1.jpg" alt="">
-      <div class="deco-corner deco-tl">· I ·</div>
       <div class="text">
-        <p class="tag">chapter one</p>
+        <p class="tag">№ 01</p>
         <h1 class="title">茶馆</h1>
-        <p class="body">下午三点，旗袍女子翻报。窗外，人力车铃声碎碎。</p>
+        <p class="body">旗袍女子翻报。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·1</p>
+      <h1 class="title">报纸闲谈</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-900" data-y="-3300" data-scale="0.42" data-parent="ch1">
+    <div class="node"><div class="text">
+      <p class="tag">1·2</p>
+      <h1 class="title">下午三点</h1>
+    </div></div>
+  </div>
+  <div id="ch2" class="step" data-x="-2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch2.jpg" alt="">
-      <div class="deco-corner deco-tl">· II ·</div>
       <div class="text">
-        <p class="tag">chapter two</p>
+        <p class="tag">№ 02</p>
         <h1 class="title">爵士夜</h1>
-        <p class="body">小号在烟雾里飘起。十二点之后，名字都不必记得。</p>
+        <p class="body">小号在烟雾里飘起。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="-3159" data-y="-2002" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·1</p>
+      <h1 class="title">小号烟雾</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-3728" data-y="-294" data-scale="0.42" data-parent="ch2">
+    <div class="node"><div class="text">
+      <p class="tag">2·2</p>
+      <h1 class="title">舞池转身</h1>
+    </div></div>
+  </div>
+  <div id="ch3" class="step" data-x="2400" data-y="-800" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch3.jpg" alt="">
-      <div class="deco-corner deco-tl">· III ·</div>
       <div class="text">
-        <p class="tag">chapter three</p>
+        <p class="tag">№ 03</p>
         <h1 class="title">霓虹街</h1>
-        <p class="body">电车叮叮地走，红色绿色的字招在风里晃。</p>
+        <p class="body">电车叮叮地走。</p>
       </div>
     </div>
   </div>
-
-  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="step subnode" data-x="3728" data-y="-294" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·1</p>
+      <h1 class="title">叮叮电车</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3159" data-y="-2002" data-scale="0.42" data-parent="ch3">
+    <div class="node"><div class="text">
+      <p class="tag">3·2</p>
+      <h1 class="title">招牌摇晃</h1>
+    </div></div>
+  </div>
+  <div id="ch4" class="step" data-x="-2200" data-y="1500" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch4.jpg" alt="">
-      <div class="deco-corner deco-tl">· IV ·</div>
       <div class="text">
-        <p class="tag">chapter four</p>
+        <p class="tag">№ 04</p>
         <h1 class="title">大饭店</h1>
-        <p class="body">大理石、铜栏、旋转门。每一次入场都像一首诗的开头。</p>
+        <p class="body">每次入场都像诗的开头。</p>
       </div>
     </div>
   </div>
-
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
-
+    <div class="step subnode" data-x="-3616" data-y="1376" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·1</p>
+      <h1 class="title">旋转门</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="-2602" data-y="2863" data-scale="0.42" data-parent="ch4">
+    <div class="node"><div class="text">
+      <p class="tag">4·2</p>
+      <h1 class="title">铜栏杆</h1>
+    </div></div>
+  </div>
+  <div id="ch5" class="step" data-x="2200" data-y="1500" data-scale="1.0" data-parent="hub">
+    <div class="node">
+      <img src="ch5.jpg" alt="">
+      <div class="text">
+        <p class="tag">№ 05</p>
+        <h1 class="title">夜市</h1>
+        <p class="body">夜市的灯比月亮亮。</p>
+      </div>
+    </div>
+  </div>
+    <div class="step subnode" data-x="2602" data-y="2863" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·1</p>
+      <h1 class="title">小贩叫卖</h1>
+    </div></div>
+  </div>
+    <div class="step subnode" data-x="3616" data-y="1376" data-scale="0.42" data-parent="ch5">
+    <div class="node"><div class="text">
+      <p class="tag">5·2</p>
+      <h1 class="title">灯笼如云</h1>
+    </div></div>
+  </div>
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
 </div></div>
 
 <script src="impress.js"></script>
 <script src="panzoom.min.js"></script>
 <script>
   impress().init();
+  // default to overview so first paint shows the whole deck thumbnail
+  requestAnimationFrame(() => impress().goto(document.getElementById('overview'), 0));
   (function buildFlowPath() {
     const NS = 'http://www.w3.org/2000/svg';
     const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
@@ -302,7 +381,8 @@
   function attachPanzoom(){ pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true }); }
   function ripple(x,y){ const el=document.createElement('div'); el.className='ripple'; el.style.left=x+'px'; el.style.top=y+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),1000); }
   function modeFlash(){ const f=document.getElementById('mode-flash'); f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire'); }
-  function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
+  function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+  document.body.classList.add('in-overview'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
   function enterScript(stepEl){ if(pz){pz.dispose();pz=null;} stage.style.transform=''; stage.style.transformOrigin=''; stage.style.transition=''; document.body.classList.remove('free-mode'); document.body.classList.add('script-mode'); hintFree.style.display='none'; hintScript.style.display='inline'; mode='script'; modeFlash(); if(stepEl) impress().goto(stepEl,0); }
   attachPanzoom(); document.body.classList.add('free-mode');
   let lastTapTime=0,lastTapStep=null,downX=0,downY=0,downTime=0,isDragging=false;
