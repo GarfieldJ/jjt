@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2099 夜城档案 · NIGHT CITY DOSSIER</title>
+<meta name="viewport" content="width=1024">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Major+Mono+Display&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #060010;
+    --bg-2:      #0a0218;
+    --accent:    #ff007a;
+    --accent-2:  #00ffff;
+    --accent-3:  #6e00ff;
+    --frame:     #ff007a;
+    --body:      #e0e6ff;
+    --muted:     #6b7898;
+  }
+  html, body {
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+    overflow: hidden; height: 100%;
+  }
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255,0,122,0.22), transparent 35%),
+      radial-gradient(circle at 80% 75%, rgba(0,255,255,0.18), transparent 35%),
+      radial-gradient(circle at 50% 50%, rgba(110,0,255,0.10), transparent 60%);
+    filter: blur(60px);
+    animation: aurora 20s ease-in-out infinite;
+  }
+  @keyframes aurora {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(2%,-2%) scale(1.05); }
+  }
+  body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: repeating-linear-gradient(180deg, transparent 0, transparent 3px, rgba(0,255,255,0.04) 3px, rgba(0,255,255,0.04) 4px);
+    animation: scanlines 8s linear infinite;
+  }
+  @keyframes scanlines { from { background-position: 0 0; } to { background-position: 0 100px; } }
+  #decor {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #ff007a, transparent 50%),
+      radial-gradient(1px 1px at 78% 9%, #00ffff, transparent 50%),
+      radial-gradient(2px 2px at 33% 76%, #6e00ff, transparent 50%),
+      radial-gradient(1px 1px at 66% 44%, #00ffff, transparent 50%),
+      radial-gradient(1px 1px at 89% 84%, #ff007a, transparent 50%);
+    opacity: 0.7; animation: twinkle 5s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100% { opacity: 0.4; } 50% { opacity: 0.85; } }
+
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.45; transition: opacity .8s; position: relative; }
+  .step.active { opacity: 1; }
+  .impress-on-overview .step { opacity: 0.85; }
+
+  /* 形状: 切角八边形 */
+  .node {
+    position: absolute; inset: 0;
+    clip-path: polygon(0 12%, 12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%);
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+  .node img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.55;
+    filter: hue-rotate(15deg) saturate(1.4) contrast(1.1);
+  }
+  .node::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 30%, rgba(6,0,16,0.95) 100%),
+      linear-gradient(90deg, rgba(255,0,122,0.15), transparent 30%, transparent 70%, rgba(0,255,255,0.15));
+  }
+  .node::after {
+    content: ""; position: absolute; inset: 4px; pointer-events: none;
+    clip-path: polygon(0 12%, 12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%);
+    border: 2px solid var(--accent);
+    box-shadow:
+      0 0 30px var(--accent),
+      inset 0 0 30px rgba(255,0,122,0.3);
+  }
+
+  .deco-corner {
+    position: absolute; pointer-events: none; z-index: 5;
+    font-family: 'Major Mono Display', monospace;
+    font-size: 13px; letter-spacing: 2px;
+  }
+  .deco-tl { top: 26px; left: 38px; color: var(--accent-2); text-shadow: 0 0 6px var(--accent-2); }
+  .deco-tr { top: 26px; right: 38px; color: var(--accent); text-shadow: 0 0 6px var(--accent); }
+  .deco-bl { bottom: 26px; left: 38px; color: var(--accent-2); text-shadow: 0 0 6px var(--accent-2); }
+
+  .text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 60px;
+    box-sizing: border-box; z-index: 2;
+  }
+  .tag {
+    font-family: 'Major Mono Display', monospace;
+    font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent-2); margin-bottom: 10px;
+    text-shadow: 0 0 6px var(--accent-2);
+  }
+  .title {
+    font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+    font-weight: 900;
+    font-size: 56px; line-height: 1.1;
+    margin: 0 0 12px 0;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px var(--accent), 2px 0 0 var(--accent-2), -2px 0 0 var(--accent);
+  }
+  .body {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 16px; line-height: 1.7;
+    color: var(--body); max-width: 480px;
+  }
+
+  #hub .title { font-size: 76px; text-align: center; letter-spacing: 6px; }
+  #hub .text { justify-content: center; align-items: center; text-align: center; }
+  #hub .body { text-align: center; }
+
+  .hint {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    color: var(--accent-2); font-size: 12px; letter-spacing: 4px; z-index: 100;
+    font-family: 'Major Mono Display', monospace; pointer-events: none; opacity: 0.85;
+  }
+  .hint kbd {
+    background: rgba(0,255,255,0.08); border: 1px solid var(--accent-2);
+    padding: 2px 8px; margin: 0 4px;
+    font-family: 'Major Mono Display', monospace; color: var(--accent-2);
+  }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+    z-index: 100; transition: width .6s;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  body.free-mode #canvas-stage { cursor: grab; }
+  body.free-mode #canvas-stage:active { cursor: grabbing; }
+  body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
+  body.free-mode .progress { display: none; }
+  body.script-mode #canvas-stage { cursor: default; }
+  #overview { pointer-events: none !important; }
+  .node, .text, .deco-corner { pointer-events: none; }
+  .step { pointer-events: auto; }
+
+  /* 入场和动效都在 .node，绝不在 .step */
+  .node { animation: cyberWipe 1.1s cubic-bezier(.5,0,.5,1) backwards, glitchPulse 5s ease-in-out infinite; }
+  @keyframes cyberWipe {
+    0%   { opacity: 0; clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+    60%  { opacity: 1; clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%, 0 50%, 50% 0, 100% 50%, 50% 100%); }
+    100% { opacity: 1; clip-path: polygon(0 12%, 12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%); }
+  }
+  @keyframes glitchPulse {
+    0%, 96%, 100% { filter: none; }
+    97%           { filter: hue-rotate(45deg) brightness(1.2); }
+    98%           { filter: hue-rotate(-45deg); }
+    99%           { filter: none; }
+  }
+  #hub  .node { animation-delay: 0s, -3s; }
+  #ch1  .node { animation-delay: .15s, 0s; }
+  #ch2  .node { animation-delay: .3s, -1s; }
+  #ch3  .node { animation-delay: .45s, -2s; }
+  #ch4  .node { animation-delay: .6s, -3.2s; }
+
+  body.free-mode .step:hover .node {
+    transform: scale(1.03);
+    transition: transform .25s, box-shadow .25s;
+  }
+  body.free-mode .step:hover .node::after {
+    box-shadow: 0 0 60px var(--accent), 0 0 100px var(--accent), inset 0 0 50px rgba(255,0,122,0.5);
+  }
+
+  body.script-mode .step.active .node::after {
+    animation: activeNeon 2.5s ease-in-out infinite;
+  }
+  @keyframes activeNeon {
+    0%,100% { box-shadow: 0 0 30px var(--accent), inset 0 0 30px rgba(255,0,122,0.3); }
+    50%     { box-shadow: 0 0 80px var(--accent), 0 0 120px var(--accent-2), inset 0 0 50px rgba(255,0,122,0.5); }
+  }
+
+  .ripple {
+    position: fixed; pointer-events: none; z-index: 200;
+    width: 30px; height: 30px;
+    border: 2px solid var(--accent);
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: rippleOut 1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes rippleOut {
+    0%   { width: 30px; height: 30px; opacity: 1; }
+    100% { width: 700px; height: 700px; opacity: 0; transform: translate(-50%, -50%) rotate(180deg); }
+  }
+  #mode-flash {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: radial-gradient(ellipse at center, rgba(255,0,122,0.45), transparent 60%);
+    opacity: 0;
+  }
+  #mode-flash.fire { animation: flashFire .55s ease-out; }
+  @keyframes flashFire { 0%{opacity:0} 25%{opacity:1} 100%{opacity:0} }
+
+  #flow-path { transition: opacity .4s; }
+  body.free-mode #flow-path { opacity: 0.85; }
+  body.script-mode #flow-path { display: none; }
+</style>
+</head>
+<body>
+
+<div id="decor"></div>
+<div id="mode-flash"></div>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">
+  <span id="hint-free">[ <kbd>DRAG</kbd> · <kbd>WHEEL</kbd> · <kbd>2x-CLK</kbd> ENTER ]</span>
+  <span id="hint-script" style="display:none">[ <kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>WHEEL</kbd> EXIT ]</span>
+</div>
+
+<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="700" data-perspective="1500">
+
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
+    <div class="node">
+      <img src="hub.jpg" alt="">
+      <div class="deco-corner deco-tl">// 2099</div>
+      <div class="deco-corner deco-tr">▣ AUTH</div>
+      <div class="deco-corner deco-bl">DOSSIER 0×7F</div>
+      <div class="text">
+        <p class="tag">NIGHT · CITY · ARCHIVE</p>
+        <h1 class="title">2099<br>夜城档案</h1>
+        <p class="body">霓虹之下，雨没有停过。<br>四份关于这座城的低语。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch1.jpg" alt="">
+      <div class="deco-corner deco-tl">// 01</div>
+      <div class="deco-corner deco-tr">SECTOR 7</div>
+      <div class="text">
+        <p class="tag">FILE · 01</p>
+        <h1 class="title">街市</h1>
+        <p class="body">蒸汽、霓虹、说着十二种语言的老板娘。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch2.jpg" alt="">
+      <div class="deco-corner deco-tl">// 02</div>
+      <div class="deco-corner deco-tr">UNDERGROUND</div>
+      <div class="text">
+        <p class="tag">FILE · 02</p>
+        <h1 class="title">黑客窝</h1>
+        <p class="body">六块屏幕，三百行代码，一杯凉透的合成咖啡。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch3.jpg" alt="">
+      <div class="deco-corner deco-tl">// 03</div>
+      <div class="deco-corner deco-tr">CORP-Z</div>
+      <div class="text">
+        <p class="tag">FILE · 03</p>
+        <h1 class="title">巨幕</h1>
+        <p class="body">那张脸盯着每个仰头的人。它从不眨眼。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch4.jpg" alt="">
+      <div class="deco-corner deco-tl">// 04</div>
+      <div class="deco-corner deco-tr">RAIN.LOG</div>
+      <div class="text">
+        <p class="tag">FILE · 04</p>
+        <h1 class="title">雨夜</h1>
+        <p class="body">他在街灯下站了七个小时，没人记得他的名字。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
+
+</div></div>
+
+<script src="impress.js"></script>
+<script src="panzoom.min.js"></script>
+<script>
+  impress().init();
+
+  (function buildFlowPath() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+    const accent2 = cs.getPropertyValue('--accent-2').trim();
+
+    const links = [];
+    stepsAll.forEach(s => {
+      const pid = s.dataset.parent;
+      if (!pid) return;
+      const parent = document.getElementById(pid);
+      if (parent) links.push({ from: parent, to: s });
+    });
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.id = 'flow-path';
+    Object.assign(svg.style, {
+      position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh',
+      pointerEvents: 'none', zIndex: '1',
+    });
+
+    const linkPaths = links.map((l, idx) => {
+      const glow = document.createElementNS(NS, 'path');
+      glow.setAttribute('fill','none'); glow.setAttribute('stroke', accent);
+      glow.setAttribute('stroke-width','8'); glow.setAttribute('stroke-linecap','round');
+      glow.style.opacity = '0.4'; glow.style.filter = 'blur(6px)';
+      svg.appendChild(glow);
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill','none'); p.setAttribute('stroke', accent2);
+      p.setAttribute('stroke-width','1.6'); p.setAttribute('stroke-dasharray','4 8');
+      p.style.filter = `drop-shadow(0 0 4px ${accent2})`;
+      p.style.animation = `flowDash 1.5s linear ${idx*0.1}s infinite`;
+      svg.appendChild(p);
+      return { glow, p };
+    });
+
+    if (!document.getElementById('flowKf')) {
+      const st = document.createElement('style');
+      st.id = 'flowKf';
+      st.textContent = '@keyframes flowDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -36; } }';
+      document.head.appendChild(st);
+    }
+    document.body.appendChild(svg);
+
+    function metrics(el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width/2, y: r.y + r.height/2, r: Math.min(r.width, r.height)/2 };
+    }
+    function redraw() {
+      links.forEach((l, i) => {
+        const A = metrics(l.from), B = metrics(l.to);
+        const dx = B.x-A.x, dy = B.y-A.y, dist = Math.hypot(dx,dy) || 1;
+        const ux = dx/dist, uy = dy/dist;
+        const ax = A.x + ux*(A.r+6), ay = A.y + uy*(A.r+6);
+        const bx = B.x - ux*(B.r+12), by = B.y - uy*(B.r+12);
+        const mx = (ax+bx)/2, my = (ay+by)/2;
+        const segLen = Math.hypot(bx-ax, by-ay);
+        const bend = Math.min(60, segLen*0.12);
+        const cx = mx - uy*bend, cy = my + ux*bend;
+        const d = `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
+        linkPaths[i].glow.setAttribute('d', d);
+        linkPaths[i].p.setAttribute('d', d);
+      });
+    }
+    function tick() { redraw(); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  })();
+
+  const stepsOrdered = document.querySelectorAll('#impress .step:not(#overview)');
+  const progress = document.getElementById('progress');
+  document.addEventListener('impress:stepenter', (e) => {
+    const idx = Array.from(stepsOrdered).indexOf(e.target);
+    if (idx >= 0) progress.style.width = ((idx+1)/stepsOrdered.length*100) + '%';
+  });
+
+  const stage = document.getElementById('canvas-stage');
+  const hintScript = document.getElementById('hint-script');
+  const hintFree = document.getElementById('hint-free');
+  let mode = 'free', pz = null;
+
+  function attachPanzoom() {
+    pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true });
+  }
+  function ripple(x, y) {
+    const el = document.createElement('div');
+    el.className = 'ripple'; el.style.left = x+'px'; el.style.top = y+'px';
+    document.body.appendChild(el); setTimeout(() => el.remove(), 1000);
+  }
+  function modeFlash() {
+    const f = document.getElementById('mode-flash');
+    f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire');
+  }
+  function enterFree() {
+    if (mode==='free') return; mode='free';
+    document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+    hintScript.style.display='none'; hintFree.style.display='inline';
+    stage.style.transform=''; attachPanzoom(); modeFlash();
+  }
+  function enterScript(stepEl) {
+    if (pz) { pz.dispose(); pz = null; }
+    stage.style.transform = ''; stage.style.transformOrigin = ''; stage.style.transition = '';
+    document.body.classList.remove('free-mode'); document.body.classList.add('script-mode');
+    hintFree.style.display='none'; hintScript.style.display='inline';
+    mode = 'script'; modeFlash();
+    if (stepEl) impress().goto(stepEl, 0);
+  }
+
+  attachPanzoom(); document.body.classList.add('free-mode');
+
+  let lastTapTime=0, lastTapStep=null, downX=0, downY=0, downTime=0, isDragging=false;
+  stage.addEventListener('pointerdown', e => { downX=e.clientX; downY=e.clientY; downTime=Date.now(); isDragging=false; });
+  stage.addEventListener('pointermove', e => { if (downTime && (Math.abs(e.clientX-downX)>6 || Math.abs(e.clientY-downY)>6)) isDragging=true; });
+  stage.addEventListener('pointerup', e => {
+    if (mode!=='free') return;
+    if (isDragging) { lastTapTime=0; lastTapStep=null; return; }
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (!stepEl) { lastTapTime=0; lastTapStep=null; return; }
+    const now = Date.now();
+    if (lastTapStep===stepEl && (now-lastTapTime)<400) {
+      lastTapTime=0; lastTapStep=null; ripple(e.clientX, e.clientY); enterScript(stepEl);
+    } else { lastTapTime=now; lastTapStep=stepEl; }
+  });
+  document.addEventListener('dblclick', e => {
+    if (mode!=='free') return;
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (stepEl) { e.preventDefault(); enterScript(stepEl); }
+  });
+
+  let wheelTimer=null;
+  document.addEventListener('wheel', () => {
+    if (mode==='script') { if (wheelTimer) return; wheelTimer = setTimeout(()=>{wheelTimer=null;}, 300); enterFree(); }
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    const navKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];
+    if (mode==='free' && navKeys.includes(e.key)) e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('click', e => {
+    if (mode==='free') {
+      const stepEl = e.target.closest('.step:not(#overview)');
+      if (stepEl) e.stopImmediatePropagation();
+    }
+  }, true);
+</script>
+
+</body>
+</html>

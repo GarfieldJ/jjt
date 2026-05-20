@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Q3 业务回顾 · Quarterly Business Review</title>
+<meta name="viewport" content="width=1024">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0e1a2b;
+    --bg-2:      #14233a;
+    --accent:    #5b8def;
+    --accent-2:  #a3c1ff;
+    --accent-3:  #1f3257;
+    --frame:     #2a3e63;
+    --body:      #e8edf5;
+    --muted:     #8aa1c2;
+  }
+  html, body {
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'IBM Plex Sans', 'Inter', 'Noto Sans SC', sans-serif;
+    overflow: hidden; height: 100%;
+  }
+  /* 极简 — 一个非常轻的渐变 */
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(91,141,239,0.10), transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(91,141,239,0.06), transparent 60%);
+  }
+
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.65; transition: opacity .8s; position: relative; }
+  .step.active { opacity: 1; }
+  .impress-on-overview .step { opacity: 0.92; }
+
+  /* 形状: 圆角矩形 12px（稳重） */
+  .node {
+    position: absolute; inset: 0;
+    border-radius: 12px;
+    background: var(--bg-2);
+    border: 1px solid var(--frame);
+    box-shadow:
+      0 24px 48px rgba(0,0,0,0.35),
+      0 0 0 1px rgba(91,141,239,0.15);
+    overflow: hidden;
+  }
+  .node img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.85;
+  }
+  .node::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 30%, rgba(14,26,43,0.95) 100%);
+  }
+
+  .deco-corner {
+    position: absolute; pointer-events: none; z-index: 5;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px; color: var(--muted); letter-spacing: 1.5px;
+    font-weight: 500;
+  }
+  .deco-tl { top: 24px; left: 32px; }
+  .deco-tr { top: 24px; right: 32px; color: var(--accent-2); }
+
+  .text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 50px;
+    box-sizing: border-box; z-index: 2;
+  }
+  .tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent-2); margin-bottom: 12px; font-weight: 600;
+  }
+  .title {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 50px; line-height: 1.15;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+    letter-spacing: 0;
+  }
+  .body {
+    font-size: 16px; line-height: 1.6;
+    color: var(--body); max-width: 480px;
+    font-weight: 400;
+  }
+  .metric {
+    margin-top: 12px; display: flex; gap: 24px;
+  }
+  .metric span { display: flex; flex-direction: column; }
+  .metric b {
+    font-size: 28px; color: var(--accent); font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+  .metric small {
+    font-size: 11px; color: var(--muted); letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 2px;
+  }
+
+  #hub .title { font-size: 64px; }
+  #hub .text { justify-content: center; align-items: flex-start; }
+
+  .hint {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    color: var(--muted); font-size: 11px; letter-spacing: 2px; z-index: 100;
+    font-family: 'IBM Plex Sans', sans-serif; pointer-events: none;
+    text-transform: uppercase; opacity: 0.85; font-weight: 500;
+  }
+  .hint kbd {
+    background: rgba(91,141,239,0.08); border: 1px solid rgba(91,141,239,0.3);
+    padding: 1px 6px; border-radius: 3px; margin: 0 3px;
+    font-family: 'IBM Plex Sans', sans-serif; color: var(--accent-2);
+    font-size: 10px;
+  }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: var(--accent);
+    z-index: 100; transition: width .5s;
+  }
+
+  body.free-mode #canvas-stage { cursor: grab; }
+  body.free-mode #canvas-stage:active { cursor: grabbing; }
+  body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
+  body.free-mode .progress { display: none; }
+  body.script-mode #canvas-stage { cursor: default; }
+  #overview { pointer-events: none !important; }
+  .node, .text, .deco-corner { pointer-events: none; }
+  .step { pointer-events: auto; }
+
+  /* 入场: 仅 fade，无弹跳 */
+  .node {
+    animation: cleanFade .7s ease-out backwards;
+  }
+  @keyframes cleanFade {
+    0%   { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  #hub  .node { animation-delay: 0s; }
+  #ch1  .node { animation-delay: .1s; }
+  #ch2  .node { animation-delay: .2s; }
+  #ch3  .node { animation-delay: .3s; }
+  #ch4  .node { animation-delay: .4s; }
+
+  body.free-mode .step:hover .node {
+    transform: translateY(-3px);
+    transition: transform .25s ease-out, box-shadow .25s;
+    box-shadow:
+      0 32px 60px rgba(0,0,0,0.4),
+      0 0 0 1px var(--accent),
+      inset 0 0 0 1px rgba(91,141,239,0.15);
+  }
+
+  /* active: 边框柔和强化，不闪烁 */
+  body.script-mode .step.active .node {
+    box-shadow:
+      0 32px 60px rgba(0,0,0,0.4),
+      0 0 0 2px var(--accent),
+      inset 0 0 0 1px rgba(91,141,239,0.2);
+  }
+
+  /* 涟漪：克制，单层细圈 */
+  .ripple {
+    position: fixed; pointer-events: none; z-index: 200;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1px solid var(--accent);
+    transform: translate(-50%, -50%);
+    animation: rippleOut .7s ease-out forwards;
+  }
+  @keyframes rippleOut {
+    0%   { width: 20px; height: 20px; opacity: 0.8; }
+    100% { width: 350px; height: 350px; opacity: 0; }
+  }
+  #mode-flash { display: none; }  /* 正式风格不需要闪光 */
+
+  #flow-path { transition: opacity .4s; }
+  body.free-mode #flow-path { opacity: 0.5; }
+  body.script-mode #flow-path { display: none; }
+</style>
+</head>
+<body>
+
+<div id="mode-flash"></div>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">
+  <span id="hint-free"><kbd>DRAG</kbd> · <kbd>SCROLL</kbd> · <kbd>DOUBLE CLICK</kbd> TO ENTER</span>
+  <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>SCROLL</kbd> TO EXIT</span>
+</div>
+
+<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="700" data-perspective="1500">
+
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
+    <div class="node">
+      <img src="hub.jpg" alt="">
+      <div class="deco-corner deco-tl">FY24 Q3</div>
+      <div class="deco-corner deco-tr">CONFIDENTIAL</div>
+      <div class="text">
+        <p class="tag">QUARTERLY BUSINESS REVIEW</p>
+        <h1 class="title">Q3 业务回顾</h1>
+        <p class="body">本季度核心结论、关键指标变化、业务进展与下季度规划。</p>
+        <div class="metric">
+          <span><b>+28%</b><small>Revenue YoY</small></span>
+          <span><b>+12%</b><small>Active Users</small></span>
+          <span><b>4.6/5</b><small>NPS Score</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch1.jpg" alt="">
+      <div class="deco-corner deco-tl">SECTION 01</div>
+      <div class="deco-corner deco-tr">FINANCIAL</div>
+      <div class="text">
+        <p class="tag">SECTION 01 · GROWTH</p>
+        <h1 class="title">业绩增长</h1>
+        <p class="body">收入同比 +28%，超出预算 8 个百分点；新业务贡献率达 19%。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch2.jpg" alt="">
+      <div class="deco-corner deco-tl">SECTION 02</div>
+      <div class="deco-corner deco-tr">OPERATIONS</div>
+      <div class="text">
+        <p class="tag">SECTION 02 · ORG</p>
+        <h1 class="title">组织效率</h1>
+        <p class="body">人均产出环比 +14%，扁平化改组完成；跨团队协作满意度提升至 4.4。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch3.jpg" alt="">
+      <div class="deco-corner deco-tl">SECTION 03</div>
+      <div class="deco-corner deco-tr">GLOBAL</div>
+      <div class="text">
+        <p class="tag">SECTION 03 · MARKETS</p>
+        <h1 class="title">全球扩展</h1>
+        <p class="body">新增 EMEA、APAC 两个区域中心；本地化覆盖 12 国，海外营收占比 23%。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch4.jpg" alt="">
+      <div class="deco-corner deco-tl">SECTION 04</div>
+      <div class="deco-corner deco-tr">ROADMAP</div>
+      <div class="text">
+        <p class="tag">SECTION 04 · NEXT</p>
+        <h1 class="title">Q4 路标</h1>
+        <p class="body">三大里程碑：核心产品 v3.0 GA、企业版上线、年度峰会。预算锁定。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
+
+</div></div>
+
+<script src="impress.js"></script>
+<script src="panzoom.min.js"></script>
+<script>
+  impress().init();
+
+  (function buildFlowPath() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+
+    const links = [];
+    stepsAll.forEach(s => {
+      const pid = s.dataset.parent;
+      if (!pid) return;
+      const parent = document.getElementById(pid);
+      if (parent) links.push({ from: parent, to: s });
+    });
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.id = 'flow-path';
+    Object.assign(svg.style, {
+      position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh',
+      pointerEvents: 'none', zIndex: '1',
+    });
+
+    const linkPaths = links.map(() => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill','none');
+      p.setAttribute('stroke', accent);
+      p.setAttribute('stroke-width','1.2');
+      p.setAttribute('stroke-linecap','round');
+      svg.appendChild(p);
+      return { p };
+    });
+
+    document.body.appendChild(svg);
+
+    function metrics(el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width/2, y: r.y + r.height/2, r: Math.min(r.width, r.height)/2 };
+    }
+    function redraw() {
+      links.forEach((l, i) => {
+        const A = metrics(l.from), B = metrics(l.to);
+        const dx = B.x-A.x, dy = B.y-A.y, dist = Math.hypot(dx,dy) || 1;
+        const ux = dx/dist, uy = dy/dist;
+        const ax = A.x + ux*(A.r+4), ay = A.y + uy*(A.r+4);
+        const bx = B.x - ux*(B.r+8), by = B.y - uy*(B.r+8);
+        // 直线
+        const d = `M ${ax} ${ay} L ${bx} ${by}`;
+        linkPaths[i].p.setAttribute('d', d);
+      });
+    }
+    function tick() { redraw(); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  })();
+
+  const stepsOrdered = document.querySelectorAll('#impress .step:not(#overview)');
+  const progress = document.getElementById('progress');
+  document.addEventListener('impress:stepenter', (e) => {
+    const idx = Array.from(stepsOrdered).indexOf(e.target);
+    if (idx >= 0) progress.style.width = ((idx+1)/stepsOrdered.length*100) + '%';
+  });
+
+  const stage = document.getElementById('canvas-stage');
+  const hintScript = document.getElementById('hint-script');
+  const hintFree = document.getElementById('hint-free');
+  let mode = 'free', pz = null;
+
+  function attachPanzoom() {
+    pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true });
+  }
+  function ripple(x, y) {
+    const el = document.createElement('div');
+    el.className = 'ripple'; el.style.left = x+'px'; el.style.top = y+'px';
+    document.body.appendChild(el); setTimeout(() => el.remove(), 700);
+  }
+  function enterFree() {
+    if (mode==='free') return; mode='free';
+    document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+    hintScript.style.display='none'; hintFree.style.display='inline';
+    stage.style.transform=''; attachPanzoom();
+  }
+  function enterScript(stepEl) {
+    if (pz) { pz.dispose(); pz = null; }
+    stage.style.transform = ''; stage.style.transformOrigin = ''; stage.style.transition = '';
+    document.body.classList.remove('free-mode'); document.body.classList.add('script-mode');
+    hintFree.style.display='none'; hintScript.style.display='inline';
+    mode = 'script';
+    if (stepEl) impress().goto(stepEl, 0);
+  }
+
+  attachPanzoom(); document.body.classList.add('free-mode');
+
+  let lastTapTime=0, lastTapStep=null, downX=0, downY=0, downTime=0, isDragging=false;
+  stage.addEventListener('pointerdown', e => { downX=e.clientX; downY=e.clientY; downTime=Date.now(); isDragging=false; });
+  stage.addEventListener('pointermove', e => { if (downTime && (Math.abs(e.clientX-downX)>6 || Math.abs(e.clientY-downY)>6)) isDragging=true; });
+  stage.addEventListener('pointerup', e => {
+    if (mode!=='free') return;
+    if (isDragging) { lastTapTime=0; lastTapStep=null; return; }
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (!stepEl) { lastTapTime=0; lastTapStep=null; return; }
+    const now = Date.now();
+    if (lastTapStep===stepEl && (now-lastTapTime)<400) {
+      lastTapTime=0; lastTapStep=null; ripple(e.clientX, e.clientY); enterScript(stepEl);
+    } else { lastTapTime=now; lastTapStep=stepEl; }
+  });
+  document.addEventListener('dblclick', e => {
+    if (mode!=='free') return;
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (stepEl) { e.preventDefault(); enterScript(stepEl); }
+  });
+
+  let wheelTimer=null;
+  document.addEventListener('wheel', () => {
+    if (mode==='script') { if (wheelTimer) return; wheelTimer = setTimeout(()=>{wheelTimer=null;}, 300); enterFree(); }
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    const navKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];
+    if (mode==='free' && navKeys.includes(e.key)) e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('click', e => {
+    if (mode==='free') {
+      const stepEl = e.target.closest('.step:not(#overview)');
+      if (stepEl) e.stopImmediatePropagation();
+    }
+  }, true);
+</script>
+
+</body>
+</html>

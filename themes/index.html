@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Prezi 主题画廊 · 8 Themes Gallery</title>
+<meta name="viewport" content="width=1280, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0c0f1a; --bg-2: #15192c; --accent: #6df2ff; --text: #e6f1ff; --muted: #8aa3c7; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: 'Inter','Noto Sans SC',sans-serif; min-height: 100vh; }
+  body::before {
+    content:""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(109,242,255,0.15), transparent 40%),
+      radial-gradient(circle at 80% 75%, rgba(255,110,199,0.10), transparent 40%);
+    filter: blur(60px);
+  }
+  header { position: relative; z-index: 1; padding: 80px 60px 40px; text-align: center; max-width: 1100px; margin: 0 auto; }
+  h1 { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 64px; letter-spacing: -1px; margin: 0 0 16px;
+       background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { color: var(--muted); font-size: 18px; line-height: 1.6; max-width: 720px; margin: 0 auto; font-family: 'Noto Sans SC', sans-serif; }
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 1280px; margin: 40px auto 80px; padding: 0 60px; }
+  .card { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+          background: var(--bg-2); transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s;
+          cursor: pointer; min-height: 380px; }
+  .card:hover { transform: translateY(-8px); border-color: rgba(109,242,255,0.4);
+                box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--accent); }
+  .card a { display: block; height: 100%; color: inherit; text-decoration: none; }
+  .preview { position: relative; width: 100%; height: 240px; background: #000; overflow: hidden; }
+  .preview img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform .6s, opacity .35s; }
+  .card:hover .preview img { transform: scale(1.06); opacity: 1; }
+  .preview::after { content:""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(12,15,26,0.85)); }
+  .meta { padding: 22px 26px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .b { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+       padding: 4px 10px; border-radius: 4px; background: rgba(109,242,255,0.08); color: var(--accent); text-transform: uppercase; }
+  .name { font-size: 26px; font-weight: 800; margin: 0 0 6px; color: #fff; }
+  .topic { color: var(--muted); font-size: 14px; line-height: 1.5; font-family: 'Noto Sans SC', sans-serif; }
+  .swatch { display: flex; gap: 6px; margin-top: 12px; }
+  .swatch span { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); }
+  footer { position: relative; z-index: 1; text-align: center; padding: 0 60px 60px; color: var(--muted); font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Prezi Theme Gallery · 8 Themes</h1>
+  <p class="sub">每套主题 = 独立色板 · 字体 · 节点形状 · 入场转场 · 连线风格 · 配图主题。<br>双击卡片进入对应 demo。</p>
+</header>
+
+<div class="grid">
+
+  <div class="card"><a href="kawaii/index.html">
+    <div class="preview" style="background:#fff0f7"><img src="../theme-kawaii.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(255,143,177,0.15);color:#ff8fb1">KAWAII</span>
+        <span class="b" style="background:rgba(255,143,177,0.15);color:#ff8fb1">圆角矩形 60px</span>
+        <span class="b" style="background:rgba(255,143,177,0.15);color:#ff8fb1">弹跳入场</span>
+      </div>
+      <h3 class="name">甜品时光</h3>
+      <p class="topic">Quicksand · 粉色梦幻贴纸 · 心形装饰 · 虚线连接</p>
+      <div class="swatch"><span style="background:#fff0f7"></span><span style="background:#ff8fb1"></span><span style="background:#ffd166"></span><span style="background:#c1a5ff"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="cyberpunk/index.html">
+    <div class="preview" style="background:#060010"><img src="../theme-cyberpunk.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(255,0,122,0.15);color:#ff007a">CYBERPUNK</span>
+        <span class="b" style="background:rgba(0,255,255,0.15);color:#00ffff">切角八边形</span>
+        <span class="b" style="background:rgba(110,0,255,0.15);color:#9d6eff">Glitch 入场</span>
+      </div>
+      <h3 class="name">2099 夜城档案</h3>
+      <p class="topic">Orbitron · 霓虹双色 · 扫描线 · 极速虚线流动</p>
+      <div class="swatch"><span style="background:#060010"></span><span style="background:#ff007a"></span><span style="background:#00ffff"></span><span style="background:#6e00ff"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="handdrawn/index.html">
+    <div class="preview" style="background:#f5e8d0"><img src="../theme-handdrawn.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(193,87,43,0.15);color:#c1572b">HAND-DRAWN</span>
+        <span class="b" style="background:rgba(193,87,43,0.15);color:#c1572b">不规则 Blob</span>
+        <span class="b" style="background:rgba(193,87,43,0.15);color:#c1572b">墨水扩散</span>
+      </div>
+      <h3 class="name">旅行手账</h3>
+      <p class="topic">Caveat + 马善政 · 牛皮纸纹理 · 有机变形圆 · 笔触虚线</p>
+      <div class="swatch"><span style="background:#f5e8d0"></span><span style="background:#2a2418"></span><span style="background:#c1572b"></span><span style="background:#c89b6e"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="formal/index.html">
+    <div class="preview" style="background:#0e1a2b"><img src="../theme-formal.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(91,141,239,0.15);color:#5b8def">FORMAL</span>
+        <span class="b" style="background:rgba(91,141,239,0.15);color:#5b8def">圆角 12px</span>
+        <span class="b" style="background:rgba(91,141,239,0.15);color:#5b8def">Fade 入场</span>
+      </div>
+      <h3 class="name">Q3 业务回顾</h3>
+      <p class="topic">IBM Plex · 深海军蓝 · 极简 · 单层细实线 · KPI 内嵌</p>
+      <div class="swatch"><span style="background:#0e1a2b"></span><span style="background:#5b8def"></span><span style="background:#a3c1ff"></span><span style="background:#1f3257"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="anime/index.html">
+    <div class="preview" style="background:#f4f1e8"><img src="../theme-anime.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(91,141,168,0.15);color:#5b8da8">ANIME</span>
+        <span class="b" style="background:rgba(255,170,142,0.15);color:#ffaa8e">全圆</span>
+        <span class="b" style="background:rgba(91,141,168,0.15);color:#5b8da8">水墨晕染</span>
+      </div>
+      <h3 class="name">海街少女的夏天</h3>
+      <p class="topic">Klee One · 海蓝夕阳 · 圆形光晕 · 渐变细线</p>
+      <div class="swatch"><span style="background:#f4f1e8"></span><span style="background:#5b8da8"></span><span style="background:#ffaa8e"></span><span style="background:#b3d9e8"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="cats/index.html">
+    <div class="preview" style="background:#fff5e8"><img src="../theme-cats.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(212,136,106,0.15);color:#d4886a">CATS</span>
+        <span class="b" style="background:rgba(212,136,106,0.15);color:#d4886a">猫头剪影</span>
+        <span class="b" style="background:rgba(212,136,106,0.15);color:#d4886a">扑跳眨眼</span>
+      </div>
+      <h3 class="name">三只猫的一周</h3>
+      <p class="topic">Klee One · 暖棕色调 · 三角猫耳形状 · 爪印背景</p>
+      <div class="swatch"><span style="background:#fff5e8"></span><span style="background:#d4886a"></span><span style="background:#ffc8b3"></span><span style="background:#5d4530"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="tech/index.html">
+    <div class="preview" style="background:#050a18"><img src="../theme-tech.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(0,217,255,0.15);color:#00d9ff">TECH</span>
+        <span class="b" style="background:rgba(0,255,133,0.15);color:#00ff85">六边形</span>
+        <span class="b" style="background:rgba(0,217,255,0.15);color:#00d9ff">Boot 展开</span>
+      </div>
+      <h3 class="name">数据宇宙</h3>
+      <p class="topic">Inter + JetBrains Mono · 深空配色 · 六边形节点 · 数据流动</p>
+      <div class="swatch"><span style="background:#050a18"></span><span style="background:#00d9ff"></span><span style="background:#00ff85"></span><span style="background:#7d27d6"></span></div>
+    </div>
+  </a></div>
+
+  <div class="card"><a href="vintage/index.html">
+    <div class="preview" style="background:#1a1208"><img src="../theme-vintage.png" alt=""></div>
+    <div class="meta">
+      <div class="badges">
+        <span class="b" style="background:rgba(201,169,97,0.15);color:#c9a961">VINTAGE</span>
+        <span class="b" style="background:rgba(201,169,97,0.15);color:#c9a961">Art Deco 拱门</span>
+        <span class="b" style="background:rgba(184,115,51,0.15);color:#b87333">金光浮现</span>
+      </div>
+      <h3 class="name">老上海 1930</h3>
+      <p class="topic">Playfair + 宋体 · 沉静沉色 · 拱门形状 · 牛皮纸噪点</p>
+      <div class="swatch"><span style="background:#1a1208"></span><span style="background:#c9a961"></span><span style="background:#b87333"></span><span style="background:#ebd9b4"></span></div>
+    </div>
+  </a></div>
+
+</div>
+
+<footer>POWERED BY IMPRESS.JS · PANZOOM · MMX-CLI · COWORK SKILLS</footer>
+
+</body>
+</html>

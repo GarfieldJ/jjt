@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>旅行手账 · TRAVEL JOURNAL</title>
+<meta name="viewport" content="width=1024">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&family=Ma+Shan+Zheng&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f5e8d0;
+    --bg-2:      #ebdcb8;
+    --accent:    #2a2418;     /* 墨黑 */
+    --accent-2:  #c1572b;     /* 锈红 */
+    --accent-3:  #c89b6e;     /* 棕褐 */
+    --frame:     #2a2418;
+    --body:      #3a3022;
+    --muted:     #8a7a5c;
+  }
+  html, body {
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Caveat', 'Ma Shan Zheng', cursive;
+    overflow: hidden; height: 100%;
+  }
+  /* 纸张噪点纹理 + 暗角 */
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(ellipse at center, transparent 30%, rgba(122,99,71,0.18) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.65  0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: cover, 200px 200px;
+    mix-blend-mode: multiply;
+  }
+  /* 散落的咖啡渍 */
+  body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(ellipse 80px 60px at 12% 20%, rgba(146,89,40,0.18), transparent 70%),
+      radial-gradient(ellipse 100px 80px at 85% 78%, rgba(146,89,40,0.14), transparent 70%);
+  }
+  /* 装饰: 飘浮的小图标 */
+  #decor {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    font-family: 'Caveat', cursive;
+    color: var(--accent-2); opacity: 0.18;
+  }
+
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.7; transition: opacity .8s; position: relative; }
+  .step.active { opacity: 1; }
+  .impress-on-overview .step { opacity: 0.95; }
+
+  /* 形状: 不规则有机 blob（手绘随性感） */
+  .node {
+    position: absolute; inset: 0;
+    border-radius: 56% 44% 60% 40% / 48% 52% 48% 52%;
+    background: var(--bg-2);
+    border: 3px dashed var(--accent);
+    box-shadow:
+      0 24px 48px rgba(74,53,29,0.35),
+      0 0 0 4px var(--bg-2),
+      0 0 0 7px var(--accent-3);
+    overflow: hidden;
+    transform-origin: center;
+  }
+  .node img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.85;
+    filter: sepia(0.15) saturate(0.9) contrast(0.95);
+  }
+  .node::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 50%, rgba(245,232,208,0.85) 90%, rgba(245,232,208,0.95) 100%);
+  }
+
+  /* 角标：手写小标签 */
+  .deco-corner {
+    position: absolute; pointer-events: none; z-index: 5;
+    font-family: 'Caveat', cursive;
+    font-size: 26px; color: var(--accent-2);
+    transform: rotate(-8deg);
+    font-weight: 700;
+  }
+  .deco-tl { top: 36px; left: 50px; }
+  .deco-tr { top: 36px; right: 50px; transform: rotate(6deg); }
+
+  .text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 60px;
+    box-sizing: border-box; z-index: 2;
+  }
+  .tag {
+    font-family: 'Caveat', cursive;
+    font-size: 22px; color: var(--accent-2);
+    font-weight: 700; margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .title {
+    font-family: 'Ma Shan Zheng', 'Caveat', cursive;
+    font-weight: 400;
+    font-size: 64px; line-height: 1.0;
+    margin: 0 0 14px 0;
+    color: var(--accent);
+  }
+  .body {
+    font-family: 'Caveat', 'Ma Shan Zheng', cursive;
+    font-size: 22px; line-height: 1.55;
+    color: var(--body); max-width: 480px;
+    font-weight: 500;
+  }
+
+  #hub .title { font-size: 88px; text-align: center; }
+  #hub .text { justify-content: center; align-items: center; text-align: center; }
+  #hub .body { text-align: center; }
+
+  .hint {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    color: var(--accent); font-size: 22px; font-family: 'Caveat', cursive; z-index: 100;
+    pointer-events: none; opacity: 0.85; font-weight: 700;
+  }
+  .hint kbd {
+    background: transparent; border: 2px dashed var(--accent); padding: 0 10px;
+    margin: 0 4px; font-family: 'Caveat', cursive; color: var(--accent); border-radius: 16px;
+  }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--accent-2);
+    z-index: 100; transition: width .6s;
+  }
+
+  body.free-mode #canvas-stage { cursor: grab; }
+  body.free-mode #canvas-stage:active { cursor: grabbing; }
+  body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
+  body.free-mode .progress { display: none; }
+  body.script-mode #canvas-stage { cursor: default; }
+  #overview { pointer-events: none !important; }
+  .node, .text, .deco-corner { pointer-events: none; }
+  .step { pointer-events: auto; }
+
+  /* 入场: 纸张抖落 + 墨水扩散 */
+  .node {
+    animation: paperDrop 1.2s cubic-bezier(.34,1.2,.64,1) backwards, blobMorph 12s ease-in-out infinite;
+  }
+  @keyframes paperDrop {
+    0%   { opacity: 0; transform: translateY(-50px) rotate(-12deg); filter: blur(8px); }
+    60%  { opacity: 1; transform: translateY(8px) rotate(3deg); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+  }
+  @keyframes blobMorph {
+    0%,100% { border-radius: 56% 44% 60% 40% / 48% 52% 48% 52%; }
+    50%     { border-radius: 50% 50% 55% 45% / 55% 45% 50% 50%; }
+  }
+  #hub  .node { animation-delay: 0s, -4s; }
+  #ch1  .node { animation-delay: .2s, 0s; }
+  #ch2  .node { animation-delay: .35s, -3s; }
+  #ch3  .node { animation-delay: .5s, -6s; }
+  #ch4  .node { animation-delay: .65s, -9s; }
+
+  body.free-mode .step:hover .node {
+    transform: scale(1.04) rotate(-2deg);
+    transition: transform .35s ease-out, box-shadow .35s;
+    box-shadow:
+      0 32px 64px rgba(74,53,29,0.45),
+      0 0 0 4px var(--bg-2),
+      0 0 0 7px var(--accent);
+  }
+
+  body.script-mode .step.active .node {
+    animation: blobMorph 8s ease-in-out infinite;
+  }
+
+  /* 涟漪：墨水扩散 */
+  .ripple {
+    position: fixed; pointer-events: none; z-index: 200;
+    width: 30px; height: 30px; border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    animation: rippleOut 1s ease-out forwards;
+  }
+  @keyframes rippleOut {
+    0%   { width: 30px; height: 30px; opacity: 0.6; }
+    100% { width: 600px; height: 600px; opacity: 0; }
+  }
+  #mode-flash {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: radial-gradient(ellipse at center, rgba(193,87,43,0.3), transparent 60%);
+    opacity: 0;
+  }
+  #mode-flash.fire { animation: flashFire .55s ease-out; }
+  @keyframes flashFire { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
+
+  #flow-path { transition: opacity .4s; }
+  body.free-mode #flow-path { opacity: 0.85; }
+  body.script-mode #flow-path { display: none; }
+</style>
+</head>
+<body>
+
+<div id="decor"></div>
+<div id="mode-flash"></div>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">
+  <span id="hint-free"><kbd>拖动</kbd> · <kbd>滚轮</kbd> · <kbd>双击进入</kbd></span>
+  <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>Esc</kbd> · <kbd>滚轮退出</kbd></span>
+</div>
+
+<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="700" data-perspective="1500">
+
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
+    <div class="node">
+      <img src="hub.jpg" alt="">
+      <div class="deco-corner deco-tl">2024.SUM</div>
+      <div class="deco-corner deco-tr">✈ ✈ ✈</div>
+      <div class="text">
+        <p class="tag">my journal · 2024</p>
+        <h1 class="title">旅行手账</h1>
+        <p class="body">四个夏天的口袋。<br>每一页都是一段<br>没说完的话。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch1.jpg" alt="">
+      <div class="deco-corner deco-tl">京都 · 三月</div>
+      <div class="text">
+        <p class="tag">page · 01</p>
+        <h1 class="title">京都</h1>
+        <p class="body">樱花掉得太慢了。<br>像谁在拖着季节走。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch2.jpg" alt="">
+      <div class="deco-corner deco-tl">巴黎 · 五月</div>
+      <div class="text">
+        <p class="tag">page · 02</p>
+        <h1 class="title">巴黎</h1>
+        <p class="body">咖啡不够热，可颂太大。<br>一句也没听懂。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch3.jpg" alt="">
+      <div class="deco-corner deco-tl">冰岛 · 九月</div>
+      <div class="text">
+        <p class="tag">page · 03</p>
+        <h1 class="title">冰岛</h1>
+        <p class="body">凌晨三点的极光，<br>像被风搅动的颜料。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch4.jpg" alt="">
+      <div class="deco-corner deco-tl">摩洛哥 · 十月</div>
+      <div class="text">
+        <p class="tag">page · 04</p>
+        <h1 class="title">摩洛哥</h1>
+        <p class="body">香料堆成小山，<br>红色蓝色绿色都很吵。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
+
+</div></div>
+
+<script src="impress.js"></script>
+<script src="panzoom.min.js"></script>
+<script>
+  impress().init();
+
+  (function buildFlowPath() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+
+    const links = [];
+    stepsAll.forEach(s => {
+      const pid = s.dataset.parent;
+      if (!pid) return;
+      const parent = document.getElementById(pid);
+      if (parent) links.push({ from: parent, to: s });
+    });
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.id = 'flow-path';
+    Object.assign(svg.style, {
+      position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh',
+      pointerEvents: 'none', zIndex: '1',
+    });
+
+    const linkPaths = links.map((l, idx) => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill','none');
+      p.setAttribute('stroke', accent);
+      p.setAttribute('stroke-width','3');
+      // 长短不一的虚线，模拟手绘笔触
+      p.setAttribute('stroke-dasharray','12 5 4 9 18 6');
+      p.setAttribute('stroke-linecap','round');
+      svg.appendChild(p);
+      return { p };
+    });
+
+    document.body.appendChild(svg);
+
+    function metrics(el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width/2, y: r.y + r.height/2, r: Math.min(r.width, r.height)/2 };
+    }
+    function redraw() {
+      links.forEach((l, i) => {
+        const A = metrics(l.from), B = metrics(l.to);
+        const dx = B.x-A.x, dy = B.y-A.y, dist = Math.hypot(dx,dy) || 1;
+        const ux = dx/dist, uy = dy/dist;
+        const ax = A.x + ux*(A.r+8), ay = A.y + uy*(A.r+8);
+        const bx = B.x - ux*(B.r+14), by = B.y - uy*(B.r+14);
+        const mx = (ax+bx)/2, my = (ay+by)/2;
+        const segLen = Math.hypot(bx-ax, by-ay);
+        // 不一致的两段控制点制造抖动手绘感
+        const bend = segLen * 0.18;
+        const offset1 = Math.sin(i*1.7) * 30;
+        const offset2 = Math.cos(i*1.3) * 30;
+        const c1x = ax + (bx-ax)*0.33 - uy*bend + offset1;
+        const c1y = ay + (by-ay)*0.33 + ux*bend + offset2;
+        const c2x = ax + (bx-ax)*0.66 - uy*bend*0.7;
+        const c2y = ay + (by-ay)*0.66 + ux*bend*0.7;
+        const d = `M ${ax} ${ay} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${bx} ${by}`;
+        linkPaths[i].p.setAttribute('d', d);
+      });
+    }
+    function tick() { redraw(); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  })();
+
+  const stepsOrdered = document.querySelectorAll('#impress .step:not(#overview)');
+  const progress = document.getElementById('progress');
+  document.addEventListener('impress:stepenter', (e) => {
+    const idx = Array.from(stepsOrdered).indexOf(e.target);
+    if (idx >= 0) progress.style.width = ((idx+1)/stepsOrdered.length*100) + '%';
+  });
+
+  const stage = document.getElementById('canvas-stage');
+  const hintScript = document.getElementById('hint-script');
+  const hintFree = document.getElementById('hint-free');
+  let mode = 'free', pz = null;
+
+  function attachPanzoom() {
+    pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true });
+  }
+  function ripple(x, y) {
+    const el = document.createElement('div');
+    el.className = 'ripple'; el.style.left = x+'px'; el.style.top = y+'px';
+    document.body.appendChild(el); setTimeout(() => el.remove(), 1000);
+  }
+  function modeFlash() {
+    const f = document.getElementById('mode-flash');
+    f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire');
+  }
+  function enterFree() {
+    if (mode==='free') return; mode='free';
+    document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
+    hintScript.style.display='none'; hintFree.style.display='inline';
+    stage.style.transform=''; attachPanzoom(); modeFlash();
+  }
+  function enterScript(stepEl) {
+    if (pz) { pz.dispose(); pz = null; }
+    stage.style.transform = ''; stage.style.transformOrigin = ''; stage.style.transition = '';
+    document.body.classList.remove('free-mode'); document.body.classList.add('script-mode');
+    hintFree.style.display='none'; hintScript.style.display='inline';
+    mode = 'script'; modeFlash();
+    if (stepEl) impress().goto(stepEl, 0);
+  }
+
+  attachPanzoom(); document.body.classList.add('free-mode');
+
+  let lastTapTime=0, lastTapStep=null, downX=0, downY=0, downTime=0, isDragging=false;
+  stage.addEventListener('pointerdown', e => { downX=e.clientX; downY=e.clientY; downTime=Date.now(); isDragging=false; });
+  stage.addEventListener('pointermove', e => { if (downTime && (Math.abs(e.clientX-downX)>6 || Math.abs(e.clientY-downY)>6)) isDragging=true; });
+  stage.addEventListener('pointerup', e => {
+    if (mode!=='free') return;
+    if (isDragging) { lastTapTime=0; lastTapStep=null; return; }
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (!stepEl) { lastTapTime=0; lastTapStep=null; return; }
+    const now = Date.now();
+    if (lastTapStep===stepEl && (now-lastTapTime)<400) {
+      lastTapTime=0; lastTapStep=null; ripple(e.clientX, e.clientY); enterScript(stepEl);
+    } else { lastTapTime=now; lastTapStep=stepEl; }
+  });
+  document.addEventListener('dblclick', e => {
+    if (mode!=='free') return;
+    const stepEl = e.target.closest('.step:not(#overview)');
+    if (stepEl) { e.preventDefault(); enterScript(stepEl); }
+  });
+
+  let wheelTimer=null;
+  document.addEventListener('wheel', () => {
+    if (mode==='script') { if (wheelTimer) return; wheelTimer = setTimeout(()=>{wheelTimer=null;}, 300); enterFree(); }
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    const navKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];
+    if (mode==='free' && navKeys.includes(e.key)) e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('click', e => {
+    if (mode==='free') {
+      const stepEl = e.target.closest('.step:not(#overview)');
+      if (stepEl) e.stopImmediatePropagation();
+    }
+  }, true);
+</script>
+
+</body>
+</html>

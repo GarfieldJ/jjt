@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>老上海 1930 · OLD SHANGHAI</title>
+<meta name="viewport" content="width=1024">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Serif+SC:wght@400;700;900&family=Limelight&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #1a1208;
+    --bg-2:      #2a1f12;
+    --accent:    #c9a961;
+    --accent-2:  #b87333;
+    --accent-3:  #ebd9b4;
+    --frame:     #c9a961;
+    --body:      #ebd9b4;
+    --muted:     #8a7855;
+  }
+  html, body {
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Playfair Display','Noto Serif SC',serif;
+    overflow: hidden; height: 100%;
+  }
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.45) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: cover, 200px 200px;
+  }
+  body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(circle at 22% 24%, rgba(201,169,97,0.10), transparent 40%);
+  }
+
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.55; transition: opacity .8s; position: relative; }
+  .step.active { opacity: 1; }
+  .impress-on-overview .step { opacity: 0.92; }
+
+  /* 形状: art deco 拱门（顶部圆弧 + 直角下方） */
+  .node {
+    position: absolute; inset: 0;
+    border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px;
+    background: var(--bg-2);
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.6),
+      0 0 0 6px var(--bg),
+      0 0 0 7px var(--accent),
+      inset 0 0 60px rgba(201,169,97,0.08);
+  }
+  .node img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.85;
+    filter: sepia(0.35) saturate(1.1) contrast(1.05);
+  }
+  .node::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 50%, rgba(26,18,8,0.92) 100%);
+  }
+  /* deco 角饰 — 内部 4 角小金线 */
+  .node::after {
+    content: ""; position: absolute; inset: 22px; pointer-events: none;
+    border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px;
+    border: 1px solid rgba(201,169,97,0.4);
+  }
+
+  .deco-corner {
+    position: absolute; pointer-events: none; z-index: 5;
+    font-family: 'Limelight', 'Playfair Display', serif;
+    font-size: 18px; color: var(--accent);
+    letter-spacing: 4px; text-transform: uppercase;
+  }
+  .deco-tl { top: 60px; left: 50%; transform: translateX(-50%); }
+  .deco-bl { bottom: 50px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--accent-3); letter-spacing: 6px; }
+
+  .text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 100px 70px 90px;
+    box-sizing: border-box; z-index: 2;
+  }
+  .tag {
+    font-family: 'Limelight', serif;
+    font-size: 13px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .title {
+    font-family: 'Playfair Display','Noto Serif SC', serif;
+    font-weight: 900; font-style: italic;
+    font-size: 56px; line-height: 1.05;
+    margin: 0 0 14px 0;
+    color: var(--accent-3);
+    letter-spacing: 2px;
+  }
+  .body {
+    font-family: 'Noto Serif SC','Playfair Display', serif;
+    font-size: 16px; line-height: 1.85;
+    color: var(--body); max-width: 460px;
+    font-style: italic;
+  }
+
+  #hub .title { font-size: 80px; text-align: center; letter-spacing: 8px; }
+  #hub .text { justify-content: center; align-items: center; text-align: center; padding-top: 130px; }
+  #hub .body { text-align: center; }
+
+  .hint {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    color: var(--accent); font-size: 12px; letter-spacing: 5px; z-index: 100;
+    font-family: 'Limelight', serif; text-transform: uppercase;
+    pointer-events: none; opacity: 0.85;
+  }
+  .hint kbd {
+    background: rgba(201,169,97,0.08); border: 1px solid var(--accent);
+    padding: 2px 8px; margin: 0 4px;
+    font-family: inherit; color: var(--accent);
+  }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+    z-index: 100; transition: width .6s;
+  }
+
+  body.free-mode #canvas-stage { cursor: grab; }
+  body.free-mode #canvas-stage:active { cursor: grabbing; }
+  body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
+  body.free-mode .progress { display: none; }
+  body.script-mode #canvas-stage { cursor: default; }
+  #overview { pointer-events: none !important; }
+  .node, .text, .deco-corner { pointer-events: none; }
+  .step { pointer-events: auto; }
+
+  /* 入场: 沉静的金光浮现 */
+  .node {
+    animation: vintageRise 1.4s cubic-bezier(.4,.7,.2,1) backwards, vintageGlow 8s ease-in-out infinite;
+  }
+  @keyframes vintageRise {
+    0%   { opacity: 0; transform: translateY(30px) scale(.96); filter: blur(8px) sepia(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0) sepia(0.1); }
+  }
+  @keyframes vintageGlow {
+    0%,100% { box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent), inset 0 0 60px rgba(201,169,97,0.08); }
+    50%     { box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent), inset 0 0 80px rgba(201,169,97,0.18); }
+  }
+  #hub  .node { animation-delay: 0s, -5s; }
+  #ch1  .node { animation-delay: .25s, 0s; }
+  #ch2  .node { animation-delay: .45s, -2s; }
+  #ch3  .node { animation-delay: .65s, -4s; }
+  #ch4  .node { animation-delay: .85s, -6s; }
+
+  body.free-mode .step:hover .node {
+    transform: translateY(-4px);
+    transition: transform .35s ease-out, box-shadow .35s;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent-3), inset 0 0 100px rgba(201,169,97,0.2);
+  }
+
+  body.script-mode .step.active .node { animation: vintageGlow 5s ease-in-out infinite; }
+
+  .ripple {
+    position: fixed; pointer-events: none; z-index: 200;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    transform: translate(-50%, -50%);
+    animation: rippleOut 1s ease-out forwards;
+  }
+  @keyframes rippleOut { 0%{width:30px;height:30px;opacity:.7} 100%{width:500px;height:500px;opacity:0} }
+
+  #mode-flash {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: radial-gradient(ellipse at center, rgba(201,169,97,0.3), transparent 60%);
+    opacity: 0;
+  }
+  #mode-flash.fire { animation: flashFire .55s ease-out; }
+  @keyframes flashFire { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
+
+  #flow-path { transition: opacity .4s; }
+  body.free-mode #flow-path { opacity: 0.6; }
+  body.script-mode #flow-path { display: none; }
+</style>
+</head>
+<body>
+
+<div id="mode-flash"></div>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">
+  <span id="hint-free"><kbd>DRAG</kbd> · <kbd>SCROLL</kbd> · <kbd>DOUBLE CLICK</kbd></span>
+  <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>SCROLL EXIT</kbd></span>
+</div>
+
+<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="700" data-perspective="1500">
+
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="2.4" data-parent="">
+    <div class="node">
+      <img src="hub.jpg" alt="">
+      <div class="deco-corner deco-tl">·  CIRCA · 1930  ·</div>
+      <div class="deco-corner deco-bl">— 上海 滩 —</div>
+      <div class="text">
+        <p class="tag">old shanghai</p>
+        <h1 class="title">老上海<br>·一九三〇·</h1>
+        <p class="body">霓虹、爵士、旗袍。<br>外滩的灯亮起来，<br>故事就开始了。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch1" class="step" data-x="-2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch1.jpg" alt="">
+      <div class="deco-corner deco-tl">· I ·</div>
+      <div class="text">
+        <p class="tag">chapter one</p>
+        <h1 class="title">茶馆</h1>
+        <p class="body">下午三点，旗袍女子翻报。窗外，人力车铃声碎碎。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch2" class="step" data-x="2200" data-y="-1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch2.jpg" alt="">
+      <div class="deco-corner deco-tl">· II ·</div>
+      <div class="text">
+        <p class="tag">chapter two</p>
+        <h1 class="title">爵士夜</h1>
+        <p class="body">小号在烟雾里飘起。十二点之后，名字都不必记得。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch3" class="step" data-x="-2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch3.jpg" alt="">
+      <div class="deco-corner deco-tl">· III ·</div>
+      <div class="text">
+        <p class="tag">chapter three</p>
+        <h1 class="title">霓虹街</h1>
+        <p class="body">电车叮叮地走，红色绿色的字招在风里晃。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ch4" class="step" data-x="2200" data-y="1700" data-scale="1" data-parent="hub">
+    <div class="node">
+      <img src="ch4.jpg" alt="">
+      <div class="deco-corner deco-tl">· IV ·</div>
+      <div class="text">
+        <p class="tag">chapter four</p>
+        <h1 class="title">大饭店</h1>
+        <p class="body">大理石、铜栏、旋转门。每一次入场都像一首诗的开头。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="9"></div>
+
+</div></div>
+
+<script src="impress.js"></script>
+<script src="panzoom.min.js"></script>
+<script>
+  impress().init();
+  (function buildFlowPath() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const links = [];
+    stepsAll.forEach(s => { const pid=s.dataset.parent; if(!pid)return; const p=document.getElementById(pid); if(p) links.push({from:p,to:s}); });
+    const svg = document.createElementNS(NS, 'svg');
+    svg.id = 'flow-path';
+    Object.assign(svg.style, { position:'fixed', left:'0', top:'0', width:'100vw', height:'100vh', pointerEvents:'none', zIndex:'1' });
+    const linkPaths = links.map(() => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill','none'); p.setAttribute('stroke', accent);
+      p.setAttribute('stroke-width','1.5'); p.setAttribute('stroke-linecap','round');
+      svg.appendChild(p);
+      return { p };
+    });
+    document.body.appendChild(svg);
+    function metrics(el){ const r=el.getBoundingClientRect(); return { x:r.x+r.width/2, y:r.y+r.height/2, r:Math.min(r.width,r.height)/2 }; }
+    function redraw(){
+      links.forEach((l,i)=>{
+        const A=metrics(l.from),B=metrics(l.to),dx=B.x-A.x,dy=B.y-A.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
+        const ax=A.x+ux*(A.r+8),ay=A.y+uy*(A.r+8),bx=B.x-ux*(B.r+14),by=B.y-uy*(B.r+14);
+        const mx=(ax+bx)/2,my=(ay+by)/2,segLen=Math.hypot(bx-ax,by-ay),bend=Math.min(40,segLen*0.08);
+        const cx=mx-uy*bend,cy=my+ux*bend;
+        linkPaths[i].p.setAttribute('d', `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`);
+      });
+    }
+    function tick(){ redraw(); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  })();
+  const stepsOrdered = document.querySelectorAll('#impress .step:not(#overview)');
+  const progress = document.getElementById('progress');
+  document.addEventListener('impress:stepenter', e => { const idx = Array.from(stepsOrdered).indexOf(e.target); if (idx>=0) progress.style.width = ((idx+1)/stepsOrdered.length*100) + '%'; });
+  const stage = document.getElementById('canvas-stage');
+  const hintScript = document.getElementById('hint-script');
+  const hintFree = document.getElementById('hint-free');
+  let mode='free', pz=null;
+  function attachPanzoom(){ pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true }); }
+  function ripple(x,y){ const el=document.createElement('div'); el.className='ripple'; el.style.left=x+'px'; el.style.top=y+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),1000); }
+  function modeFlash(){ const f=document.getElementById('mode-flash'); f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire'); }
+  function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
+  function enterScript(stepEl){ if(pz){pz.dispose();pz=null;} stage.style.transform=''; stage.style.transformOrigin=''; stage.style.transition=''; document.body.classList.remove('free-mode'); document.body.classList.add('script-mode'); hintFree.style.display='none'; hintScript.style.display='inline'; mode='script'; modeFlash(); if(stepEl) impress().goto(stepEl,0); }
+  attachPanzoom(); document.body.classList.add('free-mode');
+  let lastTapTime=0,lastTapStep=null,downX=0,downY=0,downTime=0,isDragging=false;
+  stage.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;downTime=Date.now();isDragging=false;});
+  stage.addEventListener('pointermove',e=>{if(downTime&&(Math.abs(e.clientX-downX)>6||Math.abs(e.clientY-downY)>6))isDragging=true;});
+  stage.addEventListener('pointerup',e=>{
+    if(mode!=='free')return; if(isDragging){lastTapTime=0;lastTapStep=null;return;}
+    const stepEl=e.target.closest('.step:not(#overview)');
+    if(!stepEl){lastTapTime=0;lastTapStep=null;return;}
+    const now=Date.now();
+    if(lastTapStep===stepEl&&(now-lastTapTime)<400){lastTapTime=0;lastTapStep=null;ripple(e.clientX,e.clientY);enterScript(stepEl);}
+    else{lastTapTime=now;lastTapStep=stepEl;}
+  });
+  document.addEventListener('dblclick',e=>{if(mode!=='free')return;const stepEl=e.target.closest('.step:not(#overview)');if(stepEl){e.preventDefault();enterScript(stepEl);}});
+  let wheelTimer=null;
+  document.addEventListener('wheel',()=>{if(mode==='script'){if(wheelTimer)return;wheelTimer=setTimeout(()=>{wheelTimer=null;},300);enterFree();}},{passive:true});
+  document.addEventListener('keydown',e=>{const navKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];if(mode==='free'&&navKeys.includes(e.key))e.stopImmediatePropagation();},true);
+  document.addEventListener('click',e=>{if(mode==='free'){const stepEl=e.target.closest('.step:not(#overview)');if(stepEl)e.stopImmediatePropagation();}},true);
+</script>
+</body>
+</html>
