@@ -1,88 +1,90 @@
-# Prezi Skill · 8 Themes Gallery
+# Prezi Skill
 
-Prezi 风格演示文稿生成器 — 通过 [Cowork](https://anthropic.com) AI 助手 + impress.js + panzoom + mmx-cli 一句话生成完整可交互演示。
+一句话生成 Prezi 风格的可交互演示文稿——拖拽缩放无限画布、双击节点对位飞行、8 套主题任选。
 
-[直接看 8 套主题画廊](themes/index.html) · [skill 文档](skills/prezi-impress-presentation/SKILL.md)
+这是一个 **[Cowork](https://anthropic.com)** AI 助手 skill。把它装进你的 Cowork/Claude，直接说"用 X 主题做一个关于 Y 的演示"，AI 会自动调用 mmx-cli 生成配图、按主题视觉系统组装 HTML。
 
----
+![preview](prezi-impress-presentation/examples/theme-cyberpunk.png)
 
-## 8 套主题
+## 快速开始
 
-每套主题 = 完整独立的视觉系统：色板 / 字体 / 节点形状 / 入场转场 / 连线风格 / 配图风格。
+### 1. 体验 8 套主题
 
-| 主题 | Topic | 节点形状 | 关键动效 | 字体 |
-|---|---|---|---|---|
-| 🍰 [KAWAII](themes/kawaii/) | 甜品时光 | 圆角矩形 60px | 弹跳入场 + 摇摆 | Quicksand · 圆体 |
-| 🌃 [CYBERPUNK](themes/cyberpunk/) | 2099 夜城档案 | 切角八边形 | clip-path 八角展开 + RGB 抖动 | Orbitron · Major Mono |
-| ✏️ [HAND-DRAWN](themes/handdrawn/) | 旅行手账 | 不规则有机 blob | 纸张抖落 + 形状形变 | Caveat · 马善政 |
-| 📊 [FORMAL](themes/formal/) | Q3 业务回顾 | 圆角矩形 12px | 仅 fade，克制 | IBM Plex · Inter |
-| 🌸 [ANIME](themes/anime/) | 海街少女的夏天 | 全圆 | 水墨晕染浮起 | Klee One · 宋体 |
-| 🐱 [CATS](themes/cats/) | 三只猫的一周 | 猫头剪影（圆 + 三角耳） | 扑跳 + 眨眼 | Klee One · 圆体 |
-| 💎 [TECH](themes/tech/) | 数据宇宙 | 六边形 | clip-path Boot 展开 | Inter · JetBrains Mono |
-| 🥃 [VINTAGE](themes/vintage/) | 老上海 1930 | Art Deco 拱门 | 金光浮现 | Playfair Display · 宋体 |
+直接打开任一示例 HTML（或通过画廊页导航）：
 
-## 交互模型
+```
+open prezi-impress-presentation/examples/index.html
+```
 
-参考真实 Prezi 的 *"move in any order"* 设计：
+或单独看某个主题：`prezi-impress-presentation/examples/{kawaii|cyberpunk|handdrawn|formal|anime|cats|tech|vintage}/index.html`
 
-- **默认 = 自由模式**：鼠标拖动平移、滚轮缩放，可以任意角度俯瞰整个画布
-- **双击任意节点** → 立即切到演示模式，相机精准对位到该节点
-- **演示中滚动鼠标** → 退回自由模式
-- **Esc** → 鸟瞰整个画布
-- **← →** → 演示模式下按顺序翻页
+### 2. 安装 skill 到 Cowork
 
-## 关键技术决策
+把整个 `prezi-impress-presentation/` 文件夹复制到你的 Cowork skill 目录：
 
-工程上踩过几个真坑（都已沉淀到 SKILL.md）：
+```bash
+cp -r prezi-impress-presentation ~/.openclaw/skills/
+# 或 Claude Code 用户：
+cp -r prezi-impress-presentation ~/.claude/skills/
+```
 
-1. **动画必须放在 `.node` 内层**，不能放 `.step`。`.step` 是 impress 的定位容器，加 `transform` 会让所有节点叠到 (0,0)。
-2. **`#flow-path` SVG 必须放视口固定层**（`position: fixed; width: 100vw; height: 100vh`），用 `getBoundingClientRect()` 每帧重绘。impress 的相机变换对 SVG 子元素不能简单复合。
-3. **`#overview` 必须 `pointer-events: none`**。它是 scale=9 的最后 step，否则会盖住所有点击。
-4. **panzoom 9.4 吞掉 dblclick 事件**。用 pointerdown/up 自检测双击。
-5. **impress.js 内置 click 监听器** 会让单击 step 飞 1.4s。capture 阶段拦截。
-6. **`impress().goto(stepEl, 0)`** —— 第二参数 0 是瞬移；不传会用默认 1.4s 飞行，与双击逻辑视觉上打架。
+下次启动 Cowork，skill 会被识别。
+
+### 3. 让 AI 给你做一个
+
+在 Cowork 里说类似的话：
+
+- "用赛博朋克主题做个关于我们公司 Q3 战略的演示"
+- "做一个手绘风格的我去年旅行的回顾，5 个目的地"
+- "给我做一个猫咪主题的领养指南"
+
+AI 会：
+1. 列出大纲（hub + 4–6 章节）让你确认
+2. 用 mmx-cli 按主题特定 prompt 并行生成 5 张高清图
+3. 按主题视觉系统（色板/字体/形状/动效/连线）组装 HTML
+4. 输出可双击运行的完整文件夹
+
+## 8 套主题预览
+
+| 主题 | 适合什么 | 示例 |
+|---|---|---|
+| 🍰 **KAWAII** 可爱风 | 烘焙、生活、礼物、儿童 | [甜品时光](prezi-impress-presentation/examples/kawaii/) |
+| 🌃 **CYBERPUNK** 赛博朋克 | 黑客、未来、电影、游戏 | [2099 夜城](prezi-impress-presentation/examples/cyberpunk/) |
+| ✏️ **HAND-DRAWN** 手绘 | 日记、读书、旅行、教育 | [旅行手账](prezi-impress-presentation/examples/handdrawn/) |
+| 📊 **FORMAL** 正式汇报 | 董事会、年报、投资 | [Q3 业务回顾](prezi-impress-presentation/examples/formal/) |
+| 🌸 **ANIME** 动漫风 | 故事、影评、童话 | [海街少女的夏天](prezi-impress-presentation/examples/anime/) |
+| 🐱 **CATS** 猫猫风 | 宠物、温情、童趣 | [三只猫的一周](prezi-impress-presentation/examples/cats/) |
+| 💎 **TECH** 科技风 | 数据、产品、技术分享 | [数据宇宙](prezi-impress-presentation/examples/tech/) |
+| 🥃 **VINTAGE** 复古杂志 | 历史、文学、人物传记 | [老上海 1930](prezi-impress-presentation/examples/vintage/) |
+
+详细主题规格见 [SKILL.md 的 Theme Packs 章节](prezi-impress-presentation/SKILL.md#theme-packs)。
+
+## 交互操作
+
+参考 Prezi 经典的 *"move in any order"*：
+
+- **默认 = 自由模式**：鼠标拖动平移、滚轮缩放——任意角度俯瞰整个画布
+- **双击任意节点** → 立即切到演示模式，相机精准对位
+- **演示中滚动滚轮** → 退回自由模式
+- **Esc** → 鸟瞰
+- **← →** → 演示模式下顺序翻页
+
+## skill 文档
+
+[`prezi-impress-presentation/SKILL.md`](prezi-impress-presentation/SKILL.md) — 650 行：
+
+- 完整生成流程（大纲先行、图片来源策略、HTML 组装）
+- 8 套主题的详细规格（色板、字体、形状、动效、配图 prompt 后缀）
+- 17 条踩坑笔记（impress.js 与 panzoom 集成的真实陷阱）
+- 一键切换主题的设计模式
 
 ## 技术栈
 
-- [impress.js 2.0](https://github.com/impress/impress.js) — 相机/路径动画引擎
+- [impress.js 2.0](https://github.com/impress/impress.js) — 相机/路径动画
 - [panzoom 9.4](https://github.com/anvaka/panzoom) — 鼠标自由拖拽缩放
-- [mmx-cli](https://github.com/MiniMax-AI/cli) (MiniMax) — 主题图片生成
-- [Cowork](https://anthropic.com) AI 助手 — 整套生成的协作工具
-
-## 项目结构
-
-```
-themes/                          # 8 套主题 demo
-  kawaii/ | cyberpunk/ | ...    # 每套含 5 张图 + index.html + 共享依赖
-  index.html                    # 画廊导航
-  _themes-spec.md               # 主题规格文档
-skills/
-  prezi-impress-presentation/   # 可复用的 Cowork skill
-    SKILL.md                    # 650 行：完整生成流程 + 8 套主题模板 + 17 条踩坑
-README.md
-.gitignore
-```
-
-## 用法
-
-直接打开 `themes/index.html` 浏览所有主题，或单独打开任一 demo：
-
-```
-open themes/kawaii/index.html
-```
-
-每个 demo 是完整自包含的（HTML + impress.js + panzoom.min.js + 5 张图），可以拷贝到任何地方独立运行。
-
-## 自定义新主题
-
-参考 SKILL.md 中的 "Theme Packs" 章节。一个完整新主题需要：
-1. 选定 5 个色板 token（bg / accent / accent2 / frame / body）
-2. 选定字体栈（中英搭配）
-3. 选定节点形状（CSS clip-path 或 border-radius）
-4. 选定入场动画 keyframes（**记得放 .node 不放 .step**）
-5. 选定连线风格（实/虚、单/双层、流动/静态）
-6. 用 mmx-cli 按主题特定的 prompt suffix 生成 5 张图（hub + 4 chapters）
+- [mmx-cli](https://github.com/MiniMax-AI/cli) — MiniMax 配图生成
+- [Cowork](https://anthropic.com) — AI 助手平台
 
 ## License
 
-MIT — 因为 [impress.js](https://github.com/impress/impress.js/blob/master/LICENSE) 也是 MIT。
+MIT
