@@ -224,6 +224,8 @@
   @keyframes subFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   body.script-mode #flow-path { display: none; }
   body.in-overview #flow-path { display: block !important; opacity: 0.85 !important; }
+  /* zoom-on-image: hub 是大背景，章节是图钉/局部，不需要连线 */
+  #flow-path { display: none !important; }
 </style>
 </head>
 <body>
@@ -238,7 +240,7 @@
 
 <div id="canvas-stage"><div id="impress" data-transition-duration="1400"
      data-width="1100" data-height="700" data-perspective="1500">
-  <div id="hub" class="step" data-x="0" data-y="2200" data-scale="1.4" data-parent="">
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="10.0" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
       <div class="text">
@@ -248,7 +250,7 @@
       </div>
     </div>
   </div>
-  <div id="ch1" class="step" data-x="-2800" data-y="600" data-scale="1.0" data-parent="hub">
+  <div id="ch1" class="step" data-x="-2400" data-y="-1600" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch1.jpg" alt="">
       <div class="text">
@@ -258,19 +260,19 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="-3800" data-y="0" data-scale="0.45" data-parent="ch1">
+    <div class="step subnode" data-x="-3100" data-y="-2000" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·1</p>
       <h1 class="title">归航的船</h1>
     </div></div>
   </div>
-    <div class="step subnode" data-x="-3300" data-y="1500" data-scale="0.45" data-parent="ch1">
+    <div class="step subnode" data-x="-3100" data-y="-1200" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·2</p>
       <h1 class="title">码头猫</h1>
     </div></div>
   </div>
-  <div id="ch2" class="step" data-x="-1800" data-y="-1500" data-scale="1.0" data-parent="hub">
+  <div id="ch2" class="step" data-x="2400" data-y="-1600" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch2.jpg" alt="">
       <div class="text">
@@ -280,19 +282,19 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="-2700" data-y="-2400" data-scale="0.45" data-parent="ch2">
+    <div class="step subnode" data-x="3100" data-y="-2000" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·1</p>
       <h1 class="title">拉面冒烟</h1>
     </div></div>
   </div>
-    <div class="step subnode" data-x="-1100" data-y="-2400" data-scale="0.45" data-parent="ch2">
+    <div class="step subnode" data-x="3100" data-y="-1200" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·2</p>
       <h1 class="title">玻璃外的夜</h1>
     </div></div>
   </div>
-  <div id="ch3" class="step" data-x="0" data-y="-2400" data-scale="1.1" data-parent="hub">
+  <div id="ch3" class="step" data-x="-2400" data-y="1600" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch3.jpg" alt="">
       <div class="text">
@@ -302,19 +304,19 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="-900" data-y="-3100" data-scale="0.45" data-parent="ch3">
+    <div class="step subnode" data-x="-3100" data-y="1200" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·1</p>
       <h1 class="title">三秒后的声音</h1>
     </div></div>
   </div>
-    <div class="step subnode" data-x="900" data-y="-3100" data-scale="0.45" data-parent="ch3">
+    <div class="step subnode" data-x="-3100" data-y="2000" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·2</p>
       <h1 class="title">浴衣女孩</h1>
     </div></div>
   </div>
-  <div id="ch4" class="step" data-x="1800" data-y="-1500" data-scale="1.0" data-parent="hub">
+  <div id="ch4" class="step" data-x="2400" data-y="1600" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch4.jpg" alt="">
       <div class="text">
@@ -324,19 +326,19 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="1100" data-y="-2400" data-scale="0.45" data-parent="ch4">
+    <div class="step subnode" data-x="3100" data-y="1200" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·1</p>
       <h1 class="title">未发出的短信</h1>
     </div></div>
   </div>
-    <div class="step subnode" data-x="2700" data-y="-2400" data-scale="0.45" data-parent="ch4">
+    <div class="step subnode" data-x="3100" data-y="2000" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·2</p>
       <h1 class="title">孤独行李箱</h1>
     </div></div>
   </div>
-  <div id="ch5" class="step" data-x="2800" data-y="600" data-scale="1.0" data-parent="hub">
+  <div id="ch5" class="step" data-x="0" data-y="0" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch5.jpg" alt="">
       <div class="text">
@@ -346,13 +348,13 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="3800" data-y="0" data-scale="0.45" data-parent="ch5">
+    <div class="step subnode" data-x="-1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·1</p>
       <h1 class="title">写字的纸船</h1>
     </div></div>
   </div>
-    <div class="step subnode" data-x="3300" data-y="1500" data-scale="0.45" data-parent="ch5">
+    <div class="step subnode" data-x="1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·2</p>
       <h1 class="title">倒映的月</h1>
