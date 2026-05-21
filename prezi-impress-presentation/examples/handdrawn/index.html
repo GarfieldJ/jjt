@@ -201,6 +201,34 @@
   body.script-mode #flow-path { display: none; }
   /* 鸟瞰模式（impress on overview）显示路径 */
   body.in-overview #flow-path { display: block !important; opacity: 0.95 !important; }
+
+  /* 地图模式专属 */
+  #hub .node { 
+    box-shadow: 0 60px 160px rgba(74,53,29,0.5), 0 0 0 8px var(--bg-2), 0 0 0 12px var(--accent);
+  }
+  #hub .node img {
+    opacity: 1 !important;
+    filter: sepia(0.1) saturate(0.95) contrast(1.02);
+  }
+  #hub .node::after {
+    background: radial-gradient(ellipse at 25% 80%, rgba(245,232,208,0.92) 0%, transparent 45%) !important;
+  }
+  #hub .text {
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 80px !important;
+    max-width: 40%;
+  }
+  #hub .title { font-size: 60px !important; text-align: left !important; }
+  #hub .body { text-align: left !important; }
+  /* 城市卡片放在地图上，加更明显的"图钉感" */
+  #ch1, #ch2, #ch3, #ch4, #ch5 {
+    z-index: 3;
+  }
+  #ch1 .node, #ch2 .node, #ch3 .node, #ch4 .node, #ch5 .node {
+    box-shadow: 0 30px 80px rgba(74,53,29,0.45), 0 0 0 5px var(--bg-2), 0 0 0 8px var(--accent-2);
+  }
 </style>
 </head>
 <body>
@@ -216,7 +244,7 @@
      data-width="1100" data-height="700" data-perspective="1500">
 
   <!-- 起点：左下角，最大 -->
-  <div id="hub" class="step" data-x="-3500" data-y="0" data-scale="1.6" data-parent="">
+  <div id="hub" class="step" data-x="0" data-y="0" data-scale="5.0" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
       <div class="deco-corner deco-tl">2024.SUM</div>
@@ -230,7 +258,7 @@
   </div>
 
   <!-- ch1 京都，左上 -->
-  <div id="ch1" class="step" data-x="-2200" data-y="-700" data-scale="1" data-parent="hub">
+  <div id="ch1" class="step" data-x="800" data-y="-300" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch1.jpg" alt="">
       <div class="deco-corner deco-tl">京都 · 三月</div>
@@ -241,14 +269,14 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="-2500" data-y="-1400" data-scale="0.45" data-parent="ch1">
+    <div class="step subnode" data-x="1100" data-y="-650" data-scale="0.32" data-parent="ch1">
       <div class="node"><div class="text">
         <p class="tag">1·1</p>
         <h1 class="title">岚山竹林</h1>
         <p class="body">竹叶扫过头顶的声音。</p>
       </div></div>
     </div>
-    <div class="step subnode" data-x="-1800" data-y="-1200" data-scale="0.45" data-parent="ch1">
+    <div class="step subnode" data-x="1100" data-y="50" data-scale="0.32" data-parent="ch1">
       <div class="node"><div class="text">
         <p class="tag">1·2</p>
         <h1 class="title">伏见千鸟居</h1>
@@ -257,7 +285,7 @@
     </div>
 
   <!-- ch2 巴黎，下方偏左 -->
-  <div id="ch2" class="step" data-x="-700" data-y="900" data-scale="1" data-parent="hub">
+  <div id="ch2" class="step" data-x="-1400" data-y="-500" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch2.jpg" alt="">
       <div class="deco-corner deco-tl">巴黎 · 五月</div>
@@ -268,14 +296,14 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="-1200" data-y="1500" data-scale="0.45" data-parent="ch2">
+    <div class="step subnode" data-x="-1750" data-y="-850" data-scale="0.32" data-parent="ch2">
       <div class="node"><div class="text">
         <p class="tag">2·1</p>
         <h1 class="title">蒙马特高地</h1>
         <p class="body">街头画家把所有人都画得太瘦。</p>
       </div></div>
     </div>
-    <div class="step subnode" data-x="-200" data-y="1500" data-scale="0.45" data-parent="ch2">
+    <div class="step subnode" data-x="-1750" data-y="-150" data-scale="0.32" data-parent="ch2">
       <div class="node"><div class="text">
         <p class="tag">2·2</p>
         <h1 class="title">塞纳河左岸</h1>
@@ -284,7 +312,7 @@
     </div>
 
   <!-- ch3 冰岛，上方偏右 -->
-  <div id="ch3" class="step" data-x="800" data-y="-700" data-scale="1" data-parent="hub">
+  <div id="ch3" class="step" data-x="-1500" data-y="-1300" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch3.jpg" alt="">
       <div class="deco-corner deco-tl">冰岛 · 九月</div>
@@ -295,14 +323,14 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="500" data-y="-1400" data-scale="0.45" data-parent="ch3">
+    <div class="step subnode" data-x="-1850" data-y="-1650" data-scale="0.32" data-parent="ch3">
       <div class="node"><div class="text">
         <p class="tag">3·1</p>
         <h1 class="title">黑沙滩</h1>
         <p class="body">玄武岩柱比想象更冷，浪比想象更白。</p>
       </div></div>
     </div>
-    <div class="step subnode" data-x="1100" data-y="-1300" data-scale="0.45" data-parent="ch3">
+    <div class="step subnode" data-x="-1850" data-y="-950" data-scale="0.32" data-parent="ch3">
       <div class="node"><div class="text">
         <p class="tag">3·2</p>
         <h1 class="title">蓝湖温泉</h1>
@@ -311,7 +339,7 @@
     </div>
 
   <!-- ch4 摩洛哥，下方偏右 -->
-  <div id="ch4" class="step" data-x="2200" data-y="900" data-scale="1" data-parent="hub">
+  <div id="ch4" class="step" data-x="-1100" data-y="400" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch4.jpg" alt="">
       <div class="deco-corner deco-tl">摩洛哥 · 十月</div>
@@ -322,14 +350,14 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="1800" data-y="1500" data-scale="0.45" data-parent="ch4">
+    <div class="step subnode" data-x="-1450" data-y="50" data-scale="0.32" data-parent="ch4">
       <div class="node"><div class="text">
         <p class="tag">4·1</p>
         <h1 class="title">老麦地那</h1>
         <p class="body">迷路三次，最后在屋顶找到自己。</p>
       </div></div>
     </div>
-    <div class="step subnode" data-x="2700" data-y="1500" data-scale="0.45" data-parent="ch4">
+    <div class="step subnode" data-x="-1450" data-y="750" data-scale="0.32" data-parent="ch4">
       <div class="node"><div class="text">
         <p class="tag">4·2</p>
         <h1 class="title">撒哈拉之夜</h1>
@@ -338,7 +366,7 @@
     </div>
 
   <!-- ch5 里斯本（终点），右侧 -->
-  <div id="ch5" class="step" data-x="3700" data-y="-200" data-scale="1.2" data-parent="hub">
+  <div id="ch5" class="step" data-x="-1850" data-y="-300" data-scale="1.0" data-parent="hub">
     <div class="node">
       <img src="ch5.jpg" alt="">
       <div class="deco-corner deco-tl">里斯本 · 终</div>
@@ -350,14 +378,14 @@
       </div>
     </div>
   </div>
-    <div class="step subnode" data-x="4400" data-y="-700" data-scale="0.45" data-parent="ch5">
+    <div class="step subnode" data-x="-2200" data-y="-650" data-scale="0.32" data-parent="ch5">
       <div class="node"><div class="text">
         <p class="tag">5·1</p>
         <h1 class="title">阿尔法玛</h1>
         <p class="body">老城里有人在唱 Fado，听不懂还是哭了。</p>
       </div></div>
     </div>
-    <div class="step subnode" data-x="4400" data-y="600" data-scale="0.45" data-parent="ch5">
+    <div class="step subnode" data-x="-2200" data-y="50" data-scale="0.32" data-parent="ch5">
       <div class="node"><div class="text">
         <p class="tag">5·2</p>
         <h1 class="title">蛋挞老店</h1>
