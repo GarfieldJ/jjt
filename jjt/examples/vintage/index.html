@@ -2,135 +2,130 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>三只猫的一周 · A Week with Three Cats</title>
+<title>老上海 1930 · OLD SHANGHAI</title>
 <meta name="viewport" content="width=1024">
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Quicksand:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Serif+SC:wght@400;700;900&family=Limelight&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:        #fff5e8;
-    --bg-2:      #fff0e0;
-    --accent:    #d4886a;
-    --accent-2:  #ffc8b3;
-    --accent-3:  #f5b9a2;
-    --frame:     #f0c8a8;
-    --body:      #5d4530;
-    --muted:     #a08770;
+    --bg:        #1a1208;
+    --bg-2:      #2a1f12;
+    --accent:    #c9a961;
+    --accent-2:  #b87333;
+    --accent-3:  #ebd9b4;
+    --frame:     #c9a961;
+    --body:      #ebd9b4;
+    --muted:     #8a7855;
   }
   html, body {
     margin:0; padding:0;
-    background: linear-gradient(135deg, #fff5e8 0%, #ffeed8 100%);
+    background: var(--bg);
     color: var(--body);
-    font-family: 'Quicksand','Klee One', sans-serif;
+    font-family: 'Playfair Display','Noto Serif SC',serif;
     overflow: hidden; height: 100%;
   }
   body::before {
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(circle at 18% 22%, rgba(255,200,179,0.4), transparent 35%),
-      radial-gradient(circle at 80% 75%, rgba(212,136,106,0.18), transparent 40%);
-    filter: blur(40px);
+      radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.45) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: cover, 200px 200px;
   }
-  /* 散落的爪印 */
   body::after {
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity: 0.06;
-    background-image:
-      radial-gradient(8px 6px at 12% 28%, var(--accent), transparent 65%),
-      radial-gradient(4px 4px at 14% 24%, var(--accent), transparent 60%),
-      radial-gradient(4px 4px at 10% 24%, var(--accent), transparent 60%),
-      radial-gradient(4px 4px at 12% 22%, var(--accent), transparent 60%),
-      radial-gradient(8px 6px at 88% 78%, var(--accent), transparent 65%),
-      radial-gradient(4px 4px at 90% 74%, var(--accent), transparent 60%),
-      radial-gradient(8px 6px at 65% 88%, var(--accent), transparent 65%);
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(circle at 22% 24%, rgba(201,169,97,0.10), transparent 40%);
   }
 
-  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.7; transition: opacity .8s; position: relative; }
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.55; transition: opacity .8s; position: relative; }
   .step.active { opacity: 1; }
-  .impress-on-overview .step { opacity: 0.95; }
+  .impress-on-overview .step { opacity: 0.92; }
 
-  /* 形状: 猫头剪影（圆脸 + 两只三角耳朵） */
+  /* 形状: art deco 拱门（顶部圆弧 + 直角下方） */
   .node {
     position: absolute; inset: 0;
-    clip-path: polygon(
-      8% 32%, 18% 5%, 32% 32%,                /* 左耳: 外侧↗顶↘内侧 */
-      68% 32%, 82% 5%, 92% 32%,                /* 右耳 */
-      99% 50%, 96% 70%, 88% 86%, 70% 96%, 50% 100%, 30% 96%, 12% 86%, 4% 70%, 1% 50%   /* 圆下半 */
-    );
+    border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px;
     background: var(--bg-2);
     overflow: hidden;
+    border: 2px solid var(--accent);
     box-shadow:
-      0 30px 80px rgba(93,69,48,0.3),
-      0 0 0 8px var(--bg),
-      0 0 0 12px var(--accent);
+      0 30px 80px rgba(0,0,0,0.6),
+      0 0 0 6px var(--bg),
+      0 0 0 7px var(--accent),
+      inset 0 0 60px rgba(201,169,97,0.08);
   }
   .node img {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0.9;
-    filter: saturate(1.05) brightness(1.02);
+    object-fit: cover; opacity: 0.85;
+    filter: sepia(0.35) saturate(1.1) contrast(1.05);
   }
+  .node::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 50%, rgba(26,18,8,0.92) 100%);
+  }
+  /* deco 角饰 — 内部 4 角小金线 */
   .node::after {
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background: linear-gradient(180deg, transparent 50%, rgba(255,245,232,0.85) 100%);
+    content: ""; position: absolute; inset: 22px; pointer-events: none;
+    border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px;
+    border: 1px solid rgba(201,169,97,0.4);
   }
 
-  /* 装饰: 胡须线（伪元素或 SVG），用 emoji 简化 */
   .deco-corner {
     position: absolute; pointer-events: none; z-index: 5;
-    font-size: 28px;
-    filter: drop-shadow(0 4px 6px rgba(212,136,106,0.4));
-    animation: catWiggle 3.5s ease-in-out infinite;
+    font-family: 'Limelight', 'Playfair Display', serif;
+    font-size: 18px; color: var(--accent);
+    letter-spacing: 4px; text-transform: uppercase;
   }
-  .deco-tl { top: 100px; left: 80px; }
-  .deco-tr { top: 100px; right: 80px; animation-delay: -1.7s; }
-  @keyframes catWiggle {
-    0%,100% { transform: rotate(-5deg); }
-    50%     { transform: rotate(5deg); }
-  }
+  .deco-tl { top: 60px; left: 50%; transform: translateX(-50%); }
+  .deco-bl { bottom: 50px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--accent-3); letter-spacing: 6px; }
 
   .text {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 80px 70px 90px;
+    padding: 100px 70px 90px;
     box-sizing: border-box; z-index: 2;
   }
   .tag {
-    font-family: 'Quicksand', sans-serif;
-    font-size: 14px; letter-spacing: 4px; text-transform: uppercase;
-    color: var(--accent); font-weight: 700; margin-bottom: 6px;
+    font-family: 'Limelight', serif;
+    font-size: 13px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
   }
   .title {
-    font-family: 'Klee One', 'Noto Sans SC', cursive;
-    font-weight: 600;
+    font-family: 'Playfair Display','Noto Serif SC', serif;
+    font-weight: 900; font-style: italic;
     font-size: 56px; line-height: 1.05;
     margin: 0 0 14px 0;
-    color: var(--body);
+    color: var(--accent-3);
+    letter-spacing: 2px;
   }
   .body {
-    font-size: 17px; line-height: 1.75;
+    font-family: 'Noto Serif SC','Playfair Display', serif;
+    font-size: 16px; line-height: 1.85;
     color: var(--body); max-width: 460px;
-    font-weight: 500;
+    font-style: italic;
   }
 
-  #hub .title { font-size: 76px; text-align: center; }
-  #hub .text { justify-content: center; align-items: center; text-align: center; padding-top: 200px; }
+  #hub .title { font-size: 80px; text-align: center; letter-spacing: 8px; }
+  #hub .text { justify-content: center; align-items: center; text-align: center; padding-top: 130px; }
   #hub .body { text-align: center; }
 
   .hint {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-    color: var(--muted); font-size: 14px; letter-spacing: 3px; z-index: 100;
-    font-weight: 700; pointer-events: none; opacity: 0.85;
+    color: var(--accent); font-size: 12px; letter-spacing: 5px; z-index: 100;
+    font-family: 'Limelight', serif; text-transform: uppercase;
+    pointer-events: none; opacity: 0.85;
   }
   .hint kbd {
-    background: rgba(212,136,106,0.1); border: 2px solid var(--accent);
-    padding: 2px 10px; border-radius: 14px; margin: 0 4px;
-    font-family: inherit; color: var(--accent); font-weight: 800;
+    background: rgba(201,169,97,0.08); border: 1px solid var(--accent);
+    padding: 2px 8px; margin: 0 4px;
+    font-family: inherit; color: var(--accent);
   }
   .progress {
-    position: fixed; top: 0; left: 0; height: 3px; width: 0;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    z-index: 100; transition: width .8s;
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+    z-index: 100; transition: width .6s;
   }
 
-  body.free-mode #canvas-stage { cursor: grab; }
+  #canvas-stage { position: fixed; inset: 0; }
+    body.free-mode #canvas-stage { cursor: grab; }
   body.free-mode #canvas-stage:active { cursor: grabbing; }
   body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
   body.free-mode .progress { display: none; }
@@ -139,51 +134,51 @@
   .node, .text, .deco-corner { pointer-events: none; }
   .step { pointer-events: auto; }
 
-  /* 入场: 像猫一样跳出来 + 持续呼吸 */
-  .node { animation: catPounce 1s cubic-bezier(.4,1.6,.6,1) backwards, catBlink 6s ease-in-out infinite; }
-  @keyframes catPounce {
-    0%   { opacity: 0; transform: scale(.4) translateY(30px); }
-    50%  { opacity: 1; transform: scale(1.06) translateY(-4px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+  /* 入场: 沉静的金光浮现 */
+  .node {
+    animation: vintageRise 1.4s cubic-bezier(.4,.7,.2,1) backwards, vintageGlow 8s ease-in-out infinite;
   }
-  @keyframes catBlink {
-    0%,94%,100% { filter: brightness(1); }
-    96%         { filter: brightness(.85); }
-    98%         { filter: brightness(1); }
+  @keyframes vintageRise {
+    0%   { opacity: 0; transform: translateY(30px) scale(.96); filter: blur(8px) sepia(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0) sepia(0.1); }
   }
-  #hub  .node { animation-delay: 0s, -3s; }
-  #ch1  .node { animation-delay: .2s, 0s; }
-  #ch2  .node { animation-delay: .35s, -1.5s; }
-  #ch3  .node { animation-delay: .5s, -3s; }
-  #ch4  .node { animation-delay: .65s, -4.5s; }
+  @keyframes vintageGlow {
+    0%,100% { box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent), inset 0 0 60px rgba(201,169,97,0.08); }
+    50%     { box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent), inset 0 0 80px rgba(201,169,97,0.18); }
+  }
+  #hub  .node { animation-delay: 0s, -5s; }
+  #ch1  .node { animation-delay: .25s, 0s; }
+  #ch2  .node { animation-delay: .45s, -2s; }
+  #ch3  .node { animation-delay: .65s, -4s; }
+  #ch4  .node { animation-delay: .85s, -6s; }
 
   body.free-mode .step:hover .node {
-    transform: scale(1.04);
-    transition: transform .3s cubic-bezier(.4,1.6,.6,1), box-shadow .3s;
-    box-shadow: 0 40px 100px rgba(93,69,48,0.4), 0 0 0 8px var(--bg), 0 0 0 12px var(--accent), 0 0 60px rgba(212,136,106,0.4);
+    transform: translateY(-4px);
+    transition: transform .35s ease-out, box-shadow .35s;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 6px var(--bg), 0 0 0 7px var(--accent-3), inset 0 0 100px rgba(201,169,97,0.2);
   }
 
-  body.script-mode .step.active .node { animation: catBlink 4s ease-in-out infinite; }
+  body.script-mode .step.active .node { animation: vintageGlow 5s ease-in-out infinite; }
 
   .ripple {
     position: fixed; pointer-events: none; z-index: 200;
     width: 30px; height: 30px; border-radius: 50%;
-    border: 3px solid var(--accent);
+    border: 2px solid var(--accent);
     transform: translate(-50%, -50%);
     animation: rippleOut 1s ease-out forwards;
   }
-  @keyframes rippleOut { 0%{width:30px;height:30px;opacity:.7} 100%{width:560px;height:560px;opacity:0} }
+  @keyframes rippleOut { 0%{width:30px;height:30px;opacity:.7} 100%{width:500px;height:500px;opacity:0} }
 
   #mode-flash {
     position: fixed; inset: 0; pointer-events: none; z-index: 999;
-    background: radial-gradient(ellipse at center, rgba(212,136,106,0.35), transparent 60%);
+    background: radial-gradient(ellipse at center, rgba(201,169,97,0.3), transparent 60%);
     opacity: 0;
   }
   #mode-flash.fire { animation: flashFire .55s ease-out; }
   @keyframes flashFire { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
 
   #flow-path { transition: opacity .4s; }
-  body.free-mode #flow-path { opacity: 0.7; }
+  body.free-mode #flow-path { opacity: 0.6; }
   body.script-mode #flow-path { display: none; }
 
   /* subnode（文字卡，无图） */
@@ -214,18 +209,60 @@
 <div id="mode-flash"></div>
 <div class="progress" id="progress"></div>
 <div class="hint" id="hint">
-  <span id="hint-free">🐾 <kbd>拖动</kbd> · <kbd>滚轮</kbd> · <kbd>双击</kbd></span>
-  <span id="hint-script" style="display:none">🐾 <kbd>← →</kbd> · <kbd>Esc</kbd> · <kbd>滚轮退出</kbd></span>
+  <span id="hint-free"><kbd>DRAG</kbd> · <kbd>SCROLL</kbd> · <kbd>DOUBLE CLICK</kbd></span>
+  <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>SCROLL EXIT</kbd></span>
 </div>
 
-<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
-     data-width="1100" data-height="700" data-perspective="1500">
+<div id="canvas-stage"><!--
+  ====================================================================
+  JJT deck — theme: vintage
+  Layout family: zoom-on-image
+
+    ZOOM-ON-IMAGE: hub is a giant background image (scale ≈10–15). Chapters/subs are
+    pins/markers positioned ON that image. Flow-path lines are hidden — visual
+    'connection' comes from spatial proximity on the image, not drawn lines.
+    To move a pin: edit its data-x/data-y in absolute world pixels (image-center origin).
+
+  Step anatomy (each <div class="step">):
+    id="hub|chN|overview"        // only hub / chapters / overview have IDs; subs are anonymous
+    class="step" | "step subnode" // subnode = small text-only card, ~360x240
+    data-x, data-y               // world coords of card CENTER, in pixels
+    data-scale                   // camera zoom when active. Bigger = camera farther = card looks smaller at rest
+    data-parent                  // logical parent (for flow-path lines in node-network themes)
+    data-rotate                  // optional rotation in degrees
+
+  Scale conventions in THIS deck:
+    hub:      10 — old-Shanghai backdrop; chapters are art-deco arches
+    chapters: 1.0
+    subnodes: 0.18–0.25
+
+  Common edits (safe):
+    - Change text          → edit .tag / .title / .body inside the step
+    - Move a card          → change data-x / data-y
+    - Resize active zoom   → change data-scale (smaller = bigger card at rest)
+    - Swap an image        → replace chN.jpg or change the <img src=...>
+    - Add a chapter        → copy a chN block, increment N, give fresh data-x/data-y, add image
+    - Add a subnode        → copy any subnode, set data-parent="chN", place near chapter
+    - Delete a card        → remove the <div class="step"...> block (and any subs with data-parent=it)
+
+  DON'T touch unless you know why:
+    - The <script> block at the bottom (impress init, panzoom, dblclick detection)
+    - The #overview step (it's the 'fit-all' camera, intentionally empty)
+    - data-transition-duration on #impress (1400ms is tuned)
+    - clip-path / SVG mask defining card SHAPE (it's part of theme identity)
+
+  After editing: refresh the browser, verify (1) card sits where expected in overview,
+  (2) dblclick zoom is clean, (3) wheel returns to overview.
+  ====================================================================
+-->
+<div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="800" data-perspective="1500">
   <div id="hub" class="step" data-x="0" data-y="0" data-scale="10.0" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
       <div class="text">
         <p class="tag">overview</p>
-        <h1 class="title">三只猫的一周</h1>
+        <h1 class="title">老上海 1930</h1>
         <p class="body">五个章节 · 十个子节点。</p>
       </div>
     </div>
@@ -235,21 +272,21 @@
       <img src="ch1.jpg" alt="">
       <div class="text">
         <p class="tag">№ 01</p>
-        <h1 class="title">早餐</h1>
-        <p class="body">橘子永远第一个站好。</p>
+        <h1 class="title">茶馆</h1>
+        <p class="body">旗袍女子翻报。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="-2000" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·1</p>
-      <h1 class="title">橘子最积极</h1>
+      <h1 class="title">报纸闲谈</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="-1200" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·2</p>
-      <h1 class="title">米奇蹲守</h1>
+      <h1 class="title">下午三点</h1>
     </div></div>
   </div>
   <div id="ch2" class="step" data-x="2400" data-y="-1600" data-scale="1.0" data-parent="hub">
@@ -257,21 +294,21 @@
       <img src="ch2.jpg" alt="">
       <div class="text">
         <p class="tag">№ 02</p>
-        <h1 class="title">午睡</h1>
-        <p class="body">暹罗在阳光里睡成圆。</p>
+        <h1 class="title">爵士夜</h1>
+        <p class="body">小号在烟雾里飘起。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="3100" data-y="-2000" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·1</p>
-      <h1 class="title">阳光</h1>
+      <h1 class="title">小号烟雾</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="3100" data-y="-1200" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·2</p>
-      <h1 class="title">地板上的圆</h1>
+      <h1 class="title">舞池转身</h1>
     </div></div>
   </div>
   <div id="ch3" class="step" data-x="-2400" data-y="1600" data-scale="1.0" data-parent="hub">
@@ -279,21 +316,21 @@
       <img src="ch3.jpg" alt="">
       <div class="text">
         <p class="tag">№ 03</p>
-        <h1 class="title">玩闹</h1>
-        <p class="body">米奇追了一下午毛线球。</p>
+        <h1 class="title">霓虹街</h1>
+        <p class="body">电车叮叮地走。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="1200" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·1</p>
-      <h1 class="title">毛线球</h1>
+      <h1 class="title">叮叮电车</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="2000" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·2</p>
-      <h1 class="title">扑跳轨迹</h1>
+      <h1 class="title">招牌摇晃</h1>
     </div></div>
   </div>
   <div id="ch4" class="step" data-x="2400" data-y="1600" data-scale="1.0" data-parent="hub">
@@ -301,21 +338,21 @@
       <img src="ch4.jpg" alt="">
       <div class="text">
         <p class="tag">№ 04</p>
-        <h1 class="title">夜话</h1>
-        <p class="body">三只小动物坐成一排。</p>
+        <h1 class="title">大饭店</h1>
+        <p class="body">每次入场都像诗的开头。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="3100" data-y="1200" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·1</p>
-      <h1 class="title">月亮窗台</h1>
+      <h1 class="title">旋转门</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="3100" data-y="2000" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·2</p>
-      <h1 class="title">三只剪影</h1>
+      <h1 class="title">铜栏杆</h1>
     </div></div>
   </div>
   <div id="ch5" class="step" data-x="0" data-y="0" data-scale="1.0" data-parent="hub">
@@ -323,24 +360,24 @@
       <img src="ch5.jpg" alt="">
       <div class="text">
         <p class="tag">№ 05</p>
-        <h1 class="title">加班陪伴</h1>
-        <p class="body">一爪压键盘，一切错乱。</p>
+        <h1 class="title">夜市</h1>
+        <p class="body">夜市的灯比月亮亮。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·1</p>
-      <h1 class="title">键盘上趴</h1>
+      <h1 class="title">小贩叫卖</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·2</p>
-      <h1 class="title">屏幕反光</h1>
+      <h1 class="title">灯笼如云</h1>
     </div></div>
   </div>
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="10"></div>
 </div></div>
 
 <script src="impress.js"></script>
@@ -354,27 +391,24 @@
     const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const links = [];
-    stepsAll.forEach(s => { const pid = s.dataset.parent; if (!pid) return; const p = document.getElementById(pid); if (p) links.push({from:p,to:s}); });
+    stepsAll.forEach(s => { const pid=s.dataset.parent; if(!pid)return; const p=document.getElementById(pid); if(p) links.push({from:p,to:s}); });
     const svg = document.createElementNS(NS, 'svg');
     svg.id = 'flow-path';
     Object.assign(svg.style, { position:'fixed', left:'0', top:'0', width:'100vw', height:'100vh', pointerEvents:'none', zIndex:'1' });
-    const linkPaths = links.map((_,idx) => {
+    const linkPaths = links.map(() => {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('fill','none'); p.setAttribute('stroke', accent);
-      p.setAttribute('stroke-width','3'); p.setAttribute('stroke-dasharray','2 12');
-      p.setAttribute('stroke-linecap','round');
-      p.style.animation = `flowDash 4s linear ${idx*0.3}s infinite`;
-      svg.appendChild(p); return { p };
+      p.setAttribute('stroke-width','1.5'); p.setAttribute('stroke-linecap','round');
+      svg.appendChild(p);
+      return { p };
     });
-    if (!document.getElementById('flowKf')) { const st = document.createElement('style'); st.id='flowKf'; st.textContent = '@keyframes flowDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -28; } }'; document.head.appendChild(st); }
     document.body.appendChild(svg);
     function metrics(el){ const r=el.getBoundingClientRect(); return { x:r.x+r.width/2, y:r.y+r.height/2, r:Math.min(r.width,r.height)/2 }; }
     function redraw(){
       links.forEach((l,i)=>{
-        const A=metrics(l.from),B=metrics(l.to);
-        const dx=B.x-A.x,dy=B.y-A.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
+        const A=metrics(l.from),B=metrics(l.to),dx=B.x-A.x,dy=B.y-A.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
         const ax=A.x+ux*(A.r+8),ay=A.y+uy*(A.r+8),bx=B.x-ux*(B.r+14),by=B.y-uy*(B.r+14);
-        const mx=(ax+bx)/2,my=(ay+by)/2,segLen=Math.hypot(bx-ax,by-ay),bend=Math.min(80,segLen*0.18);
+        const mx=(ax+bx)/2,my=(ay+by)/2,segLen=Math.hypot(bx-ax,by-ay),bend=Math.min(40,segLen*0.08);
         const cx=mx-uy*bend,cy=my+ux*bend;
         linkPaths[i].p.setAttribute('d', `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`);
       });
@@ -413,5 +447,6 @@
   document.addEventListener('keydown',e=>{const navKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];if(mode==='free'&&navKeys.includes(e.key))e.stopImmediatePropagation();},true);
   document.addEventListener('click',e=>{if(mode==='free'){const stepEl=e.target.closest('.step:not(#overview)');if(stepEl)e.stopImmediatePropagation();}},true);
 </script>
+<script src="../editor.js"></script>
 </body>
 </html>

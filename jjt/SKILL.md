@@ -1,6 +1,8 @@
-# Prezi-style impress.js + panzoom presentation
+# JJT · J 人的 PPT
 
-Generate a self-contained Prezi-like zooming/rotating slide deck (single folder, double-click `index.html` to open).
+*(impress.js + panzoom 无限缩放演示文稿 skill)*
+
+Generate a self-contained zooming/rotating slide deck (single folder, double-click `index.html` to open). The interaction model is similar to commercial zoom-presentation tools.
 
 **This skill is agent-agnostic.** It runs anywhere an AI agent can:
 - Run shell commands (write files, fetch URLs)
@@ -265,7 +267,7 @@ Critical pieces:
   .card, .card::after { pointer-events: none; }
   .text { pointer-events: auto; }
 
-  /* === Prezi-style flow path === */
+  /* === Flow path === */
   #flow-path { color: var(--accent); transition: opacity .4s; }
   body.free-mode #flow-path { opacity: 0.45; }
   body.script-mode #flow-path { display: none; }   /* 演示时完全隐藏 */
@@ -317,7 +319,7 @@ Critical pieces:
 <script>
   impress().init();
 
-  // === Prezi-style flow path: viewport-fixed SVG, redrawn every frame from real step screen positions ===
+  // === Flow path: viewport-fixed SVG, redrawn every frame from real step screen positions ===
   // CRITICAL: do NOT place the SVG inside #impress and use data-x/data-y as path coordinates.
   // impress's camera transform does NOT compose linearly with simple child elements (it changes both
   // #impress's CSS top/left AND its scale, but a child SVG's coordinate space ends up offset from
@@ -524,7 +526,7 @@ Swap five `--theme-*` variables to re-skin:
 /* Cyberpunk */
 --bg:#0a0014; --accent:#ff2b9c; --accent-2:#7d27d6; --frame:#7d27d6; --body:#e8e0ff;
 
-/* Prezi signature (yellow→orange→pink on black) */
+/* Signature gradient (yellow→orange→pink on black) */
 --bg:#0a0a0c; --accent:#ffd84a; --accent-2:#ff5a8a; --frame:#ff8a3d; --body:#fff5e8;
 ```
 
@@ -673,7 +675,7 @@ Predefined visual systems. Each theme is a complete bundle: color tokens, fonts,
 
 未来若做"切换主题保留内容"功能：把 :root 变量、字体 link、shape clip-path、动画 keyframes 抽到独立 `theme-pack-*.css` 文件，HTML 里 `<link id="theme">`，JS 里换 href 即可。但配图风格无法切换（图片是烘焙写实，套到 cyberpunk 主题上就不搭）。
 
-## Layout pattern: zoom-on-image (Prezi 经典)
+## Layout pattern: zoom-on-image (经典缩放模式)
 
 When the theme uses ONE giant background image (a map, a room, an artifact) with sub-deck items at scale 1 placed AT meaningful spots ON the image, treat it as **zoom-on-image** mode:
 
@@ -686,3 +688,65 @@ When the theme uses ONE giant background image (a map, a room, an artifact) with
 Examples this pattern fits: travel route on a world map, museum tour on a floor plan, ecosystem on a microscope slide, anatomy on a body diagram.
 
 For the travel route topic specifically: hub is the world map, chapters are city pins at their geo positions on the map, subs are landmarks within each city's area.
+
+---
+
+## Modifying an existing deck (agent editing guide)
+
+Most JJT decks live as a single `index.html` next to image files (`hub.jpg`, `ch1.jpg`, …) and two libs (`impress.js`, `panzoom.min.js`). When the user asks you to edit a deck rather than generate one, follow this map.
+
+### Anatomy
+
+Inside `<div id="impress">` every card is a `<div class="step">` with these attributes:
+
+| Attribute | Meaning | Typical values |
+|---|---|---|
+| `id` | Unique handle. **Only hub/chapters/overview need IDs**; subnodes are anonymous. | `hub`, `ch1`–`ch5`, `overview` |
+| `class` | `step` (required) + optional `subnode` for small text-only cards | `step`, `step subnode` |
+| `data-x` `data-y` | World coordinates of the card's CENTER, in pixels. | hub `0,0`; chapters `±2400, ±1600`; subs `±3100, ±1200/±2000` |
+| `data-scale` | Zoom factor when this card is active. **Bigger = camera pulls back farther = card looks smaller at rest.** | hub `1` (network mode) or `10–15` (zoom-on-image); chapters `1`; subs `0.15–0.32` |
+| `data-parent` | Logical parent for the flow-path connector lines. | `hub`, `ch1`, … |
+| `data-rotate` | Optional rotation in degrees. | `-8`, `12` |
+
+The `#overview` step (`data-scale="9"` or so) is the "fit everything in view" camera and is intentionally invisible — never put content in it.
+
+### Two layout families
+
+1. **Node-network** (kawaii, formal) — hub at scale 1, chapters fanned out, flow-path lines drawn between parent/child. To rearrange: only change `data-x`/`data-y`. Lines redraw automatically.
+2. **Zoom-on-image** (handdrawn, cyberpunk, cats, anime, tech, vintage) — hub at scale 10–15, chapters/subs are pins on top of the hub image. Flow-path is hidden (`#flow-path { display: none !important; }`). To place a pin, set `data-x`/`data-y` to the pixel offset from image center, multiplied by the scale ratio. For a scale-10 hub, a pin "halfway right" sits around `data-x="2400"`.
+
+Check `<style>` for `#flow-path { display: none` to tell which family you're in.
+
+### Common edits
+
+**Change text on a card** — find the step by `id` (or by its title text), edit `.tag`, `.title`, `.body` directly. No script changes needed.
+
+**Move a card** — change `data-x` / `data-y` on the step. Refresh the page; impress.js re-reads these on init. Connectors (in node-network themes) auto-follow.
+
+**Resize a card** — change `data-scale`. Increasing scale on a chapter (e.g. 1 → 1.4) makes the camera linger farther out, so the card looks smaller during navigation. To make a card visually bigger in overview, **decrease** its scale or **increase** its `width`/`height` in CSS.
+
+**Replace a card's image** — swap the `<img src="chN.jpg">` filename, or drop a new file with the same name into the deck folder.
+
+**Add a chapter** — copy an existing `<div id="chN" class="step" …>` block, increment N, pick a fresh `data-x`/`data-y` that doesn't overlap others, and add a matching image. Add 0–2 subnodes underneath with `data-parent="chN"`.
+
+**Add a subnode** — copy any `<div class="step subnode" data-parent="chN" …>` and place it near its chapter (subs typically sit ±700px from their chapter in node-network themes, or anywhere "inside" the image area in zoom-on-image themes).
+
+**Delete a card** — remove the `<div class="step" …>` block. Also remove any subnodes whose `data-parent` points to it. Re-number remaining chapter IDs only if other code references them (it usually doesn't).
+
+**Swap theme palette** — edit the `:root` CSS variables (`--bg`, `--accent`, `--frame`, `--body`, etc.). Keep the structure; only colors change.
+
+### Things NOT to touch unless you know why
+
+- The `<script>` block at the bottom (impress init, panzoom setup, double-tap detection, mode switching). All decks share this scaffolding; bugs here break navigation.
+- The `#overview` step.
+- The `data-transition-duration` on `<div id="impress">` (1400ms is tuned).
+- The clip-path / SVG masks defining the card SHAPE — these are part of the theme identity. Change colors/sizes, not the polygon.
+
+### Verification after editing
+
+Always open the file in a browser (or take a Playwright screenshot) and:
+
+1. The card you moved is where you expect in overview.
+2. Double-clicking it zooms in cleanly with no jump or off-screen drift.
+3. Scroll wheel returns to overview.
+4. In node-network themes, connector lines reach the new position.

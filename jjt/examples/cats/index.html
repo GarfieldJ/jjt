@@ -2,145 +2,136 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>数据宇宙 · DATA UNIVERSE</title>
+<title>三只猫的一周 · A Week with Three Cats</title>
 <meta name="viewport" content="width=1024">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Quicksand:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:        #050a18;
-    --bg-2:      #0a1226;
-    --accent:    #00d9ff;
-    --accent-2:  #00ff85;
-    --accent-3:  #7d27d6;
-    --frame:     #1a2944;
-    --body:      #d6e7ff;
-    --muted:     #6b7898;
+    --bg:        #fff5e8;
+    --bg-2:      #fff0e0;
+    --accent:    #d4886a;
+    --accent-2:  #ffc8b3;
+    --accent-3:  #f5b9a2;
+    --frame:     #f0c8a8;
+    --body:      #5d4530;
+    --muted:     #a08770;
   }
   html, body {
     margin:0; padding:0;
-    background: var(--bg);
+    background: linear-gradient(135deg, #fff5e8 0%, #ffeed8 100%);
     color: var(--body);
-    font-family: 'Inter','Noto Sans SC',sans-serif;
+    font-family: 'Quicksand','Klee One', sans-serif;
     overflow: hidden; height: 100%;
   }
   body::before {
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(circle at 20% 30%, rgba(0,217,255,0.18), transparent 40%),
-      radial-gradient(circle at 80% 70%, rgba(0,255,133,0.14), transparent 40%),
-      radial-gradient(circle at 50% 50%, rgba(125,39,214,0.10), transparent 60%);
-    filter: blur(60px);
-    animation: aurora 25s ease-in-out infinite;
+      radial-gradient(circle at 18% 22%, rgba(255,200,179,0.4), transparent 35%),
+      radial-gradient(circle at 80% 75%, rgba(212,136,106,0.18), transparent 40%);
+    filter: blur(40px);
   }
-  @keyframes aurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(2%,-2%) scale(1.05); } }
-  /* 网格 */
+  /* 散落的爪印 */
   body::after {
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.35;
-    background:
-      linear-gradient(rgba(0,217,255,0.06) 1px, transparent 1px) 0 0/80px 80px,
-      linear-gradient(90deg, rgba(0,217,255,0.06) 1px, transparent 1px) 0 0/80px 80px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
-  #decor {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity: 0.06;
     background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, #00d9ff, transparent 50%),
-      radial-gradient(1px 1px at 78% 9%, #00ff85, transparent 50%),
-      radial-gradient(2px 2px at 33% 76%, #7d27d6, transparent 50%),
-      radial-gradient(1px 1px at 66% 44%, #00d9ff, transparent 50%),
-      radial-gradient(1px 1px at 89% 84%, #00ff85, transparent 50%);
-    opacity: 0.7; animation: twinkle 6s ease-in-out infinite;
+      radial-gradient(8px 6px at 12% 28%, var(--accent), transparent 65%),
+      radial-gradient(4px 4px at 14% 24%, var(--accent), transparent 60%),
+      radial-gradient(4px 4px at 10% 24%, var(--accent), transparent 60%),
+      radial-gradient(4px 4px at 12% 22%, var(--accent), transparent 60%),
+      radial-gradient(8px 6px at 88% 78%, var(--accent), transparent 65%),
+      radial-gradient(4px 4px at 90% 74%, var(--accent), transparent 60%),
+      radial-gradient(8px 6px at 65% 88%, var(--accent), transparent 65%);
   }
-  @keyframes twinkle { 0%,100% { opacity: 0.4; } 50% { opacity: 0.85; } }
 
-  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.55; transition: opacity .8s; position: relative; }
+  .step { width: 760px; height: 760px; box-sizing: border-box; opacity: 0.7; transition: opacity .8s; position: relative; }
   .step.active { opacity: 1; }
-  .impress-on-overview .step { opacity: 0.92; }
+  .impress-on-overview .step { opacity: 0.95; }
 
-  /* 形状: 六边形（科技几何） */
+  /* 形状: 猫头剪影（圆脸 + 两只三角耳朵） */
   .node {
     position: absolute; inset: 0;
-    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    clip-path: polygon(
+      8% 32%, 18% 5%, 32% 32%,                /* 左耳: 外侧↗顶↘内侧 */
+      68% 32%, 82% 5%, 92% 32%,                /* 右耳 */
+      99% 50%, 96% 70%, 88% 86%, 70% 96%, 50% 100%, 30% 96%, 12% 86%, 4% 70%, 1% 50%   /* 圆下半 */
+    );
     background: var(--bg-2);
     overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(93,69,48,0.3),
+      0 0 0 8px var(--bg),
+      0 0 0 12px var(--accent);
   }
   .node img {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0.7;
-    filter: hue-rotate(-10deg) saturate(1.2);
-  }
-  .node::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(180deg, transparent 30%, rgba(5,10,24,0.95) 100%),
-      linear-gradient(90deg, rgba(0,217,255,0.1), transparent 40%);
+    object-fit: cover; opacity: 0.9;
+    filter: saturate(1.05) brightness(1.02);
   }
   .node::after {
-    content: ""; position: absolute; inset: 4px; pointer-events: none;
-    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-    border: 2px solid var(--accent);
-    box-shadow:
-      0 0 30px var(--accent),
-      inset 0 0 40px rgba(0,217,255,0.15);
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, transparent 50%, rgba(255,245,232,0.85) 100%);
   }
 
+  /* 装饰: 胡须线（伪元素或 SVG），用 emoji 简化 */
   .deco-corner {
     position: absolute; pointer-events: none; z-index: 5;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: var(--accent);
-    letter-spacing: 1.5px; text-transform: uppercase;
-    text-shadow: 0 0 6px var(--accent);
+    font-size: 28px;
+    filter: drop-shadow(0 4px 6px rgba(212,136,106,0.4));
+    animation: catWiggle 3.5s ease-in-out infinite;
   }
-  .deco-tl { top: 90px; left: 50%; transform: translateX(-50%); }
-  .deco-bl { bottom: 90px; left: 50%; transform: translateX(-50%); color: var(--accent-2); text-shadow: 0 0 6px var(--accent-2); }
+  .deco-tl { top: 100px; left: 80px; }
+  .deco-tr { top: 100px; right: 80px; animation-delay: -1.7s; }
+  @keyframes catWiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50%     { transform: rotate(5deg); }
+  }
 
   .text {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 110px 90px 130px;
+    padding: 80px 70px 90px;
     box-sizing: border-box; z-index: 2;
   }
   .tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 10px;
-    text-shadow: 0 0 6px var(--accent);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 6px;
   }
   .title {
-    font-family: 'Inter','Noto Sans SC', sans-serif;
-    font-weight: 900;
-    font-size: 50px; line-height: 1.05;
-    margin: 0 0 12px 0;
-    color: #fff;
-    letter-spacing: 1px;
+    font-family: 'Klee One', 'Noto Sans SC', cursive;
+    font-weight: 600;
+    font-size: 56px; line-height: 1.05;
+    margin: 0 0 14px 0;
+    color: var(--body);
   }
   .body {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 15px; line-height: 1.7;
+    font-size: 17px; line-height: 1.75;
     color: var(--body); max-width: 460px;
+    font-weight: 500;
   }
 
-  #hub .title { font-size: 70px; text-align: center; letter-spacing: 4px; }
-  #hub .text { justify-content: center; align-items: center; text-align: center; padding-top: 110px; }
+  #hub .title { font-size: 76px; text-align: center; }
+  #hub .text { justify-content: center; align-items: center; text-align: center; padding-top: 200px; }
+  #hub .body { text-align: center; }
 
   .hint {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-    color: var(--accent); font-size: 11px; letter-spacing: 4px; z-index: 100;
-    font-family: 'JetBrains Mono', monospace; pointer-events: none; opacity: 0.85;
+    color: var(--muted); font-size: 14px; letter-spacing: 3px; z-index: 100;
+    font-weight: 700; pointer-events: none; opacity: 0.85;
   }
   .hint kbd {
-    background: rgba(0,217,255,0.08); border: 1px solid var(--accent);
-    padding: 2px 8px; margin: 0 4px; border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace; color: var(--accent);
+    background: rgba(212,136,106,0.1); border: 2px solid var(--accent);
+    padding: 2px 10px; border-radius: 14px; margin: 0 4px;
+    font-family: inherit; color: var(--accent); font-weight: 800;
   }
   .progress {
-    position: fixed; top: 0; left: 0; height: 2px; width: 0;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-    z-index: 100; transition: width .6s;
-    box-shadow: 0 0 12px var(--accent);
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 100; transition: width .8s;
   }
 
-  body.free-mode #canvas-stage { cursor: grab; }
+  #canvas-stage { position: fixed; inset: 0; }
+    body.free-mode #canvas-stage { cursor: grab; }
   body.free-mode #canvas-stage:active { cursor: grabbing; }
   body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
   body.free-mode .progress { display: none; }
@@ -149,59 +140,51 @@
   .node, .text, .deco-corner { pointer-events: none; }
   .step { pointer-events: auto; }
 
-  /* 入场: 数据初始化 — 六边形从中心展开 */
-  .node {
-    animation: techBoot 1.1s cubic-bezier(.5,0,.3,1) backwards, techPulse 5s ease-in-out infinite;
+  /* 入场: 像猫一样跳出来 + 持续呼吸 */
+  .node { animation: catPounce 1s cubic-bezier(.4,1.6,.6,1) backwards, catBlink 6s ease-in-out infinite; }
+  @keyframes catPounce {
+    0%   { opacity: 0; transform: scale(.4) translateY(30px); }
+    50%  { opacity: 1; transform: scale(1.06) translateY(-4px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  @keyframes techBoot {
-    0%   { opacity: 0; clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
-    100% { opacity: 1; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
-  }
-  @keyframes techPulse {
-    0%,100% { filter: saturate(1) brightness(1); }
-    50%     { filter: saturate(1.15) brightness(1.05); }
+  @keyframes catBlink {
+    0%,94%,100% { filter: brightness(1); }
+    96%         { filter: brightness(.85); }
+    98%         { filter: brightness(1); }
   }
   #hub  .node { animation-delay: 0s, -3s; }
-  #ch1  .node { animation-delay: .15s, 0s; }
-  #ch2  .node { animation-delay: .3s, -1.5s; }
-  #ch3  .node { animation-delay: .45s, -3s; }
-  #ch4  .node { animation-delay: .6s, -4.2s; }
+  #ch1  .node { animation-delay: .2s, 0s; }
+  #ch2  .node { animation-delay: .35s, -1.5s; }
+  #ch3  .node { animation-delay: .5s, -3s; }
+  #ch4  .node { animation-delay: .65s, -4.5s; }
 
   body.free-mode .step:hover .node {
-    transform: scale(1.03);
-    transition: transform .25s, box-shadow .25s;
-  }
-  body.free-mode .step:hover .node::after {
-    box-shadow: 0 0 60px var(--accent), 0 0 100px var(--accent), inset 0 0 50px rgba(0,217,255,0.3);
+    transform: scale(1.04);
+    transition: transform .3s cubic-bezier(.4,1.6,.6,1), box-shadow .3s;
+    box-shadow: 0 40px 100px rgba(93,69,48,0.4), 0 0 0 8px var(--bg), 0 0 0 12px var(--accent), 0 0 60px rgba(212,136,106,0.4);
   }
 
-  body.script-mode .step.active .node::after {
-    animation: activeTech 2.5s ease-in-out infinite;
-  }
-  @keyframes activeTech {
-    0%,100% { box-shadow: 0 0 30px var(--accent), inset 0 0 40px rgba(0,217,255,0.15); }
-    50%     { box-shadow: 0 0 80px var(--accent), 0 0 120px var(--accent-2), inset 0 0 60px rgba(0,217,255,0.3); }
-  }
+  body.script-mode .step.active .node { animation: catBlink 4s ease-in-out infinite; }
 
   .ripple {
     position: fixed; pointer-events: none; z-index: 200;
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid var(--accent);
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 3px solid var(--accent);
     transform: translate(-50%, -50%);
-    animation: rippleOut .9s ease-out forwards;
+    animation: rippleOut 1s ease-out forwards;
   }
-  @keyframes rippleOut { 0%{width:40px;height:40px;opacity:1} 100%{width:600px;height:600px;opacity:0} }
+  @keyframes rippleOut { 0%{width:30px;height:30px;opacity:.7} 100%{width:560px;height:560px;opacity:0} }
 
   #mode-flash {
     position: fixed; inset: 0; pointer-events: none; z-index: 999;
-    background: radial-gradient(ellipse at center, rgba(0,217,255,0.4), transparent 60%);
+    background: radial-gradient(ellipse at center, rgba(212,136,106,0.35), transparent 60%);
     opacity: 0;
   }
   #mode-flash.fire { animation: flashFire .55s ease-out; }
   @keyframes flashFire { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
 
   #flow-path { transition: opacity .4s; }
-  body.free-mode #flow-path { opacity: 0.85; }
+  body.free-mode #flow-path { opacity: 0.7; }
   body.script-mode #flow-path { display: none; }
 
   /* subnode（文字卡，无图） */
@@ -229,22 +212,63 @@
 </head>
 <body>
 
-<div id="decor"></div>
 <div id="mode-flash"></div>
 <div class="progress" id="progress"></div>
 <div class="hint" id="hint">
-  <span id="hint-free">[ <kbd>DRAG</kbd> · <kbd>WHEEL</kbd> · <kbd>2x-CLK</kbd> ]</span>
-  <span id="hint-script" style="display:none">[ <kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>WHEEL</kbd> EXIT ]</span>
+  <span id="hint-free">🐾 <kbd>拖动</kbd> · <kbd>滚轮</kbd> · <kbd>双击</kbd></span>
+  <span id="hint-script" style="display:none">🐾 <kbd>← →</kbd> · <kbd>Esc</kbd> · <kbd>滚轮退出</kbd></span>
 </div>
 
-<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
-     data-width="1100" data-height="700" data-perspective="1500">
+<div id="canvas-stage"><!--
+  ====================================================================
+  JJT deck — theme: cats
+  Layout family: zoom-on-image
+
+    ZOOM-ON-IMAGE: hub is a giant background image (scale ≈10–15). Chapters/subs are
+    pins/markers positioned ON that image. Flow-path lines are hidden — visual
+    'connection' comes from spatial proximity on the image, not drawn lines.
+    To move a pin: edit its data-x/data-y in absolute world pixels (image-center origin).
+
+  Step anatomy (each <div class="step">):
+    id="hub|chN|overview"        // only hub / chapters / overview have IDs; subs are anonymous
+    class="step" | "step subnode" // subnode = small text-only card, ~360x240
+    data-x, data-y               // world coords of card CENTER, in pixels
+    data-scale                   // camera zoom when active. Bigger = camera farther = card looks smaller at rest
+    data-parent                  // logical parent (for flow-path lines in node-network themes)
+    data-rotate                  // optional rotation in degrees
+
+  Scale conventions in THIS deck:
+    hub:      10 — large cat-portrait background; subs are anonymous text cards
+    chapters: 1.0
+    subnodes: 0.18–0.25
+
+  Common edits (safe):
+    - Change text          → edit .tag / .title / .body inside the step
+    - Move a card          → change data-x / data-y
+    - Resize active zoom   → change data-scale (smaller = bigger card at rest)
+    - Swap an image        → replace chN.jpg or change the <img src=...>
+    - Add a chapter        → copy a chN block, increment N, give fresh data-x/data-y, add image
+    - Add a subnode        → copy any subnode, set data-parent="chN", place near chapter
+    - Delete a card        → remove the <div class="step"...> block (and any subs with data-parent=it)
+
+  DON'T touch unless you know why:
+    - The <script> block at the bottom (impress init, panzoom, dblclick detection)
+    - The #overview step (it's the 'fit-all' camera, intentionally empty)
+    - data-transition-duration on #impress (1400ms is tuned)
+    - clip-path / SVG mask defining card SHAPE (it's part of theme identity)
+
+  After editing: refresh the browser, verify (1) card sits where expected in overview,
+  (2) dblclick zoom is clean, (3) wheel returns to overview.
+  ====================================================================
+-->
+<div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="800" data-perspective="1500">
   <div id="hub" class="step" data-x="0" data-y="0" data-scale="10.0" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
       <div class="text">
         <p class="tag">overview</p>
-        <h1 class="title">数据宇宙</h1>
+        <h1 class="title">三只猫的一周</h1>
         <p class="body">五个章节 · 十个子节点。</p>
       </div>
     </div>
@@ -254,21 +278,21 @@
       <img src="ch1.jpg" alt="">
       <div class="text">
         <p class="tag">№ 01</p>
-        <h1 class="title">数据中心</h1>
-        <p class="body">毫秒级响应，城市级能耗。</p>
+        <h1 class="title">早餐</h1>
+        <p class="body">橘子永远第一个站好。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="-2000" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·1</p>
-      <h1 class="title">PB 级存储</h1>
+      <h1 class="title">橘子最积极</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="-1200" data-scale="0.2" data-parent="ch1">
     <div class="node"><div class="text">
       <p class="tag">1·2</p>
-      <h1 class="title">毫秒响应</h1>
+      <h1 class="title">米奇蹲守</h1>
     </div></div>
   </div>
   <div id="ch2" class="step" data-x="2400" data-y="-1600" data-scale="1.0" data-parent="hub">
@@ -276,21 +300,21 @@
       <img src="ch2.jpg" alt="">
       <div class="text">
         <p class="tag">№ 02</p>
-        <h1 class="title">网络拓扑</h1>
-        <p class="body">节点是故事，边是握手。</p>
+        <h1 class="title">午睡</h1>
+        <p class="body">暹罗在阳光里睡成圆。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="3100" data-y="-2000" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·1</p>
-      <h1 class="title">边缘节点</h1>
+      <h1 class="title">阳光</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="3100" data-y="-1200" data-scale="0.2" data-parent="ch2">
     <div class="node"><div class="text">
       <p class="tag">2·2</p>
-      <h1 class="title">握手协议</h1>
+      <h1 class="title">地板上的圆</h1>
     </div></div>
   </div>
   <div id="ch3" class="step" data-x="-2400" data-y="1600" data-scale="1.0" data-parent="hub">
@@ -298,21 +322,21 @@
       <img src="ch3.jpg" alt="">
       <div class="text">
         <p class="tag">№ 03</p>
-        <h1 class="title">实时洞察</h1>
-        <p class="body">三秒内做出选择。</p>
+        <h1 class="title">玩闹</h1>
+        <p class="body">米奇追了一下午毛线球。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="1200" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·1</p>
-      <h1 class="title">仪表盘</h1>
+      <h1 class="title">毛线球</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="-3100" data-y="2000" data-scale="0.2" data-parent="ch3">
     <div class="node"><div class="text">
       <p class="tag">3·2</p>
-      <h1 class="title">三秒决策</h1>
+      <h1 class="title">扑跳轨迹</h1>
     </div></div>
   </div>
   <div id="ch4" class="step" data-x="2400" data-y="1600" data-scale="1.0" data-parent="hub">
@@ -320,21 +344,21 @@
       <img src="ch4.jpg" alt="">
       <div class="text">
         <p class="tag">№ 04</p>
-        <h1 class="title">智能涌现</h1>
-        <p class="body">把混沌折成意义。</p>
+        <h1 class="title">夜话</h1>
+        <p class="body">三只小动物坐成一排。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="3100" data-y="1200" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·1</p>
-      <h1 class="title">神经网络</h1>
+      <h1 class="title">月亮窗台</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="3100" data-y="2000" data-scale="0.2" data-parent="ch4">
     <div class="node"><div class="text">
       <p class="tag">4·2</p>
-      <h1 class="title">参数十亿</h1>
+      <h1 class="title">三只剪影</h1>
     </div></div>
   </div>
   <div id="ch5" class="step" data-x="0" data-y="0" data-scale="1.0" data-parent="hub">
@@ -342,24 +366,24 @@
       <img src="ch5.jpg" alt="">
       <div class="text">
         <p class="tag">№ 05</p>
-        <h1 class="title">量子前沿</h1>
-        <p class="body">未来由我们的实验先验。</p>
+        <h1 class="title">加班陪伴</h1>
+        <p class="body">一爪压键盘，一切错乱。</p>
       </div>
     </div>
   </div>
     <div class="step subnode" data-x="-1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·1</p>
-      <h1 class="title">叠加态</h1>
+      <h1 class="title">键盘上趴</h1>
     </div></div>
   </div>
     <div class="step subnode" data-x="1000" data-y="1000" data-scale="0.2" data-parent="ch5">
     <div class="node"><div class="text">
       <p class="tag">5·2</p>
-      <h1 class="title">纠缠传输</h1>
+      <h1 class="title">屏幕反光</h1>
     </div></div>
   </div>
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
+  <div id="overview" class="step" data-x="0" data-y="0" data-scale="10"></div>
 </div></div>
 
 <script src="impress.js"></script>
@@ -371,38 +395,31 @@
   (function buildFlowPath() {
     const NS = 'http://www.w3.org/2000/svg';
     const stepsAll = [...document.querySelectorAll('#impress .step:not(#overview)')];
-    const cs = getComputedStyle(document.documentElement);
-    const accent = cs.getPropertyValue('--accent').trim();
-    const accent2 = cs.getPropertyValue('--accent-2').trim();
-    const links = []; stepsAll.forEach(s => { const pid=s.dataset.parent; if(!pid)return; const p=document.getElementById(pid); if(p) links.push({from:p,to:s}); });
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const links = [];
+    stepsAll.forEach(s => { const pid = s.dataset.parent; if (!pid) return; const p = document.getElementById(pid); if (p) links.push({from:p,to:s}); });
     const svg = document.createElementNS(NS, 'svg');
     svg.id = 'flow-path';
     Object.assign(svg.style, { position:'fixed', left:'0', top:'0', width:'100vw', height:'100vh', pointerEvents:'none', zIndex:'1' });
     const linkPaths = links.map((_,idx) => {
-      const glow = document.createElementNS(NS, 'path');
-      glow.setAttribute('fill','none'); glow.setAttribute('stroke', accent);
-      glow.setAttribute('stroke-width','8'); glow.setAttribute('stroke-linecap','round');
-      glow.style.opacity='0.35'; glow.style.filter='blur(5px)';
-      svg.appendChild(glow);
       const p = document.createElementNS(NS, 'path');
-      p.setAttribute('fill','none'); p.setAttribute('stroke', accent2);
-      p.setAttribute('stroke-width','1.6'); p.setAttribute('stroke-dasharray','3 8');
-      p.style.filter = `drop-shadow(0 0 4px ${accent2})`;
-      p.style.animation = `flowDash 1.5s linear ${idx*0.1}s infinite`;
-      svg.appendChild(p);
-      return { glow, p };
+      p.setAttribute('fill','none'); p.setAttribute('stroke', accent);
+      p.setAttribute('stroke-width','3'); p.setAttribute('stroke-dasharray','2 12');
+      p.setAttribute('stroke-linecap','round');
+      p.style.animation = `flowDash 4s linear ${idx*0.3}s infinite`;
+      svg.appendChild(p); return { p };
     });
-    if (!document.getElementById('flowKf')) { const st=document.createElement('style'); st.id='flowKf'; st.textContent='@keyframes flowDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }'; document.head.appendChild(st); }
+    if (!document.getElementById('flowKf')) { const st = document.createElement('style'); st.id='flowKf'; st.textContent = '@keyframes flowDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -28; } }'; document.head.appendChild(st); }
     document.body.appendChild(svg);
     function metrics(el){ const r=el.getBoundingClientRect(); return { x:r.x+r.width/2, y:r.y+r.height/2, r:Math.min(r.width,r.height)/2 }; }
     function redraw(){
       links.forEach((l,i)=>{
-        const A=metrics(l.from),B=metrics(l.to),dx=B.x-A.x,dy=B.y-A.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
-        const ax=A.x+ux*(A.r+6),ay=A.y+uy*(A.r+6),bx=B.x-ux*(B.r+12),by=B.y-uy*(B.r+12);
-        const mx=(ax+bx)/2,my=(ay+by)/2,segLen=Math.hypot(bx-ax,by-ay),bend=Math.min(60,segLen*0.12);
+        const A=metrics(l.from),B=metrics(l.to);
+        const dx=B.x-A.x,dy=B.y-A.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
+        const ax=A.x+ux*(A.r+8),ay=A.y+uy*(A.r+8),bx=B.x-ux*(B.r+14),by=B.y-uy*(B.r+14);
+        const mx=(ax+bx)/2,my=(ay+by)/2,segLen=Math.hypot(bx-ax,by-ay),bend=Math.min(80,segLen*0.18);
         const cx=mx-uy*bend,cy=my+ux*bend;
-        const d=`M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
-        linkPaths[i].glow.setAttribute('d',d); linkPaths[i].p.setAttribute('d',d);
+        linkPaths[i].p.setAttribute('d', `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`);
       });
     }
     function tick(){ redraw(); requestAnimationFrame(tick); }
@@ -416,7 +433,7 @@
   const hintFree = document.getElementById('hint-free');
   let mode='free', pz=null;
   function attachPanzoom(){ pz = panzoom(stage, { maxZoom:20, minZoom:0.05, zoomDoubleClickSpeed:1, smoothScroll:false, bounds:false, filterKey:()=>true }); }
-  function ripple(x,y){ const el=document.createElement('div'); el.className='ripple'; el.style.left=x+'px'; el.style.top=y+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); }
+  function ripple(x,y){ const el=document.createElement('div'); el.className='ripple'; el.style.left=x+'px'; el.style.top=y+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),1000); }
   function modeFlash(){ const f=document.getElementById('mode-flash'); f.classList.remove('fire'); void f.offsetWidth; f.classList.add('fire'); }
   function enterFree(){ if(mode==='free')return; mode='free'; document.body.classList.remove('script-mode'); document.body.classList.add('free-mode');
   document.body.classList.add('in-overview'); hintScript.style.display='none'; hintFree.style.display='inline'; stage.style.transform=''; attachPanzoom(); modeFlash(); }
@@ -439,5 +456,6 @@
   document.addEventListener('keydown',e=>{const navKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];if(mode==='free'&&navKeys.includes(e.key))e.stopImmediatePropagation();},true);
   document.addEventListener('click',e=>{if(mode==='free'){const stepEl=e.target.closest('.step:not(#overview)');if(stepEl)e.stopImmediatePropagation();}},true);
 </script>
+<script src="../editor.js"></script>
 </body>
 </html>

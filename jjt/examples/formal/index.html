@@ -121,7 +121,8 @@
     z-index: 100; transition: width .5s;
   }
 
-  body.free-mode #canvas-stage { cursor: grab; }
+  #canvas-stage { position: fixed; inset: 0; }
+    body.free-mode #canvas-stage { cursor: grab; }
   body.free-mode #canvas-stage:active { cursor: grabbing; }
   body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
   body.free-mode .progress { display: none; }
@@ -209,8 +210,49 @@
   <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>ESC</kbd> · <kbd>SCROLL</kbd> TO EXIT</span>
 </div>
 
-<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
-     data-width="1100" data-height="700" data-perspective="1500">
+<div id="canvas-stage"><!--
+  ====================================================================
+  JJT deck — theme: formal
+  Layout family: node-network
+
+    NODE-NETWORK: hub sits in the middle at scale 1–1.5. Chapters fan out around it.
+    SVG flow-path lines auto-connect parent→child every frame (getBoundingClientRect).
+    To rearrange: change data-x/data-y on any step; lines redraw automatically.
+
+  Step anatomy (each <div class="step">):
+    id="hub|chN|overview"        // only hub / chapters / overview have IDs; subs are anonymous
+    class="step" | "step subnode" // subnode = small text-only card, ~360x240
+    data-x, data-y               // world coords of card CENTER, in pixels
+    data-scale                   // camera zoom when active. Bigger = camera farther = card looks smaller at rest
+    data-parent                  // logical parent (for flow-path lines in node-network themes)
+    data-rotate                  // optional rotation in degrees
+
+  Scale conventions in THIS deck:
+    hub:      1.4 — small central hub; chapters in formal grid around hub
+    chapters: 1.0
+    subnodes: 0.18–0.25
+
+  Common edits (safe):
+    - Change text          → edit .tag / .title / .body inside the step
+    - Move a card          → change data-x / data-y
+    - Resize active zoom   → change data-scale (smaller = bigger card at rest)
+    - Swap an image        → replace chN.jpg or change the <img src=...>
+    - Add a chapter        → copy a chN block, increment N, give fresh data-x/data-y, add image
+    - Add a subnode        → copy any subnode, set data-parent="chN", place near chapter
+    - Delete a card        → remove the <div class="step"...> block (and any subs with data-parent=it)
+
+  DON'T touch unless you know why:
+    - The <script> block at the bottom (impress init, panzoom, dblclick detection)
+    - The #overview step (it's the 'fit-all' camera, intentionally empty)
+    - data-transition-duration on #impress (1400ms is tuned)
+    - clip-path / SVG mask defining card SHAPE (it's part of theme identity)
+
+  After editing: refresh the browser, verify (1) card sits where expected in overview,
+  (2) dblclick zoom is clean, (3) wheel returns to overview.
+  ====================================================================
+-->
+<div id="impress" data-transition-duration="1400"
+     data-width="1100" data-height="800" data-perspective="1500">
   <div id="hub" class="step" data-x="0" data-y="-2400" data-scale="1.4" data-parent="">
     <div class="node">
       <img src="hub.jpg" alt="">
@@ -331,7 +373,7 @@
       <h1 class="title">孵化项目</h1>
     </div></div>
   </div>
-  <div id="overview" class="step" data-x="0" data-y="0" data-scale="11"></div>
+  <div id="overview" class="step" data-x="0" data-y="-400" data-scale="10"></div>
 </div></div>
 
 <script src="impress.js"></script>
@@ -383,8 +425,8 @@
         const A = metrics(l.from), B = metrics(l.to);
         const dx = B.x-A.x, dy = B.y-A.y, dist = Math.hypot(dx,dy) || 1;
         const ux = dx/dist, uy = dy/dist;
-        const ax = A.x + ux*(A.r+4), ay = A.y + uy*(A.r+4);
-        const bx = B.x - ux*(B.r+8), by = B.y - uy*(B.r+8);
+        const ax = A.x, ay = A.y;
+        const bx = B.x, by = B.y;
         // 直线
         const d = `M ${ax} ${ay} L ${bx} ${by}`;
         linkPaths[i].p.setAttribute('d', d);
@@ -468,5 +510,6 @@
   }, true);
 </script>
 
+<script src="../editor.js"></script>
 </body>
 </html>

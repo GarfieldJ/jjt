@@ -1,10 +1,12 @@
-# Prezi Skill
+# JJT · J 人的 PPT
 
-一句话生成 Prezi 风格的可交互演示文稿——拖拽缩放无限画布、双击节点对位飞行、地图式无限放大、8 套主题任选。
+> J 人专用的无限缩放演示文稿生成器 — 大纲先行、结构清晰、一秒上线。
+
+一句话生成可交互无限缩放演示文稿——拖拽缩放无限画布、双击节点对位飞行、地图式无限放大、8 套主题任选。
 
 **这是一个 agent-agnostic 的 AI 助手 skill**，任何能运行 bash + 写文件的 AI agent 都能跑。
 
-![preview](prezi-impress-presentation/examples/theme-handdrawn.png)
+![preview](jjt/examples/theme-handdrawn.png)
 
 ---
 
@@ -25,21 +27,21 @@
 **1. 把仓库拉下来**
 
 ```bash
-git clone https://github.com/GarfieldJ/prezi-skill.git
-cd prezi-skill
+git clone https://github.com/GarfieldJ/jjt.git
+cd jjt
 ```
 
 **2. 把 skill 文件夹复制到你的 agent skill 目录**
 
 ```bash
 # OpenClaw
-cp -r prezi-impress-presentation ~/.openclaw/skills/
+cp -r jjt ~/.openclaw/skills/
 
 # Claude Code / Cowork
-cp -r prezi-impress-presentation ~/.claude/skills/
+cp -r jjt ~/.claude/skills/
 
 # 其他 agent
-cp -r prezi-impress-presentation <your-agent-skill-dir>/
+cp -r jjt <your-agent-skill-dir>/
 ```
 
 **3. 重启 agent 让它识别新 skill**
@@ -48,9 +50,9 @@ OpenClaw / Claude Code 在下次启动时会自动扫描 skill 目录。Cursor /
 
 ### 验证安装
 
-跟 AI 说：*"列出我安装的 skills"* 或 *"do you have a Prezi-related skill?"* 看它能不能找到 `prezi-impress-presentation`。或者直接给它一个任务测试：
+跟 AI 说：*"列出我安装的 skills"* 或 *"do you have a JJT-style deck-building skill?"* 看它能不能找到 `jjt`。或者直接给它一个任务测试：
 
-> "用赛博朋克主题做一个关于我们公司 Q3 战略的 Prezi 演示"
+> "用赛博朋克主题做一个关于我们公司 Q3 战略的演示"
 
 如果 AI 开始问你大纲（5 章节 × 2 子节）、并询问图源（自带工具 / 你提供 / 网图 / 纯文字），说明 skill 已经生效。
 
@@ -70,32 +72,32 @@ skill **完全不绑定**任何特定图片生成工具。AI agent 会：
 
 ## 快速体验示例
 
-仓库的 `prezi-impress-presentation/examples/` 文件夹里有 8 个完整 demo，直接双击 HTML 就能看（无需任何依赖）：
+仓库的 `jjt/examples/` 文件夹里有 8 个完整 demo，直接双击 HTML 就能看（无需任何依赖）：
 
 ```
-open prezi-impress-presentation/examples/index.html  # 画廊导航
+open jjt/examples/index.html  # 画廊导航
 ```
 
 或单独看某个主题：
 
 ```
-open prezi-impress-presentation/examples/handdrawn/index.html
+open jjt/examples/handdrawn/index.html
 ```
 
 ## 8 套主题预览
 
 | 主题 | 适合什么 | 布局比喻 | 示例 |
 |---|---|---|---|
-| 🍰 **KAWAII** | 烘焙、生活、礼物、儿童 | 蛋糕分层垂直堆叠 | [甜品时光](prezi-impress-presentation/examples/kawaii/) |
-| 🌃 **CYBERPUNK** | 黑客、未来、电影、游戏 | 电路板辐射 | [2099 夜城](prezi-impress-presentation/examples/cyberpunk/) |
-| ✏️ **HAND-DRAWN** | 日记、读书、旅行 | **地图无限放大**（hub 是世界地图，城市像图钉嵌在上面） | [旅行手账](prezi-impress-presentation/examples/handdrawn/) |
-| 📊 **FORMAL** | 董事会、年报、投资 | 金字塔自上而下 | [Q3 业务回顾](prezi-impress-presentation/examples/formal/) |
-| 🌸 **ANIME** | 故事、影评、童话 | 树枝扇形展开 | [海街少女的夏天](prezi-impress-presentation/examples/anime/) |
-| 🐱 **CATS** | 宠物、温情、童趣 | 爪印小径蜿蜒 | [三只猫的一周](prezi-impress-presentation/examples/cats/) |
-| 💎 **TECH** | 数据、产品、技术分享 | DAG 知识图谱 | [数据宇宙](prezi-impress-presentation/examples/tech/) |
-| 🥃 **VINTAGE** | 历史、文学、人物 | 横向翻页相册 | [老上海 1930](prezi-impress-presentation/examples/vintage/) |
+| 🍰 **KAWAII** | 烘焙、生活、礼物、儿童 | 蛋糕分层垂直堆叠 | [甜品时光](jjt/examples/kawaii/) |
+| 🌃 **CYBERPUNK** | 黑客、未来、电影、游戏 | 电路板辐射 | [2099 夜城](jjt/examples/cyberpunk/) |
+| ✏️ **HAND-DRAWN** | 日记、读书、旅行 | **地图无限放大**（hub 是世界地图，城市像图钉嵌在上面） | [旅行手账](jjt/examples/handdrawn/) |
+| 📊 **FORMAL** | 董事会、年报、投资 | 金字塔自上而下 | [Q3 业务回顾](jjt/examples/formal/) |
+| 🌸 **ANIME** | 故事、影评、童话 | 树枝扇形展开 | [海街少女的夏天](jjt/examples/anime/) |
+| 🐱 **CATS** | 宠物、温情、童趣 | 爪印小径蜿蜒 | [三只猫的一周](jjt/examples/cats/) |
+| 💎 **TECH** | 数据、产品、技术分享 | DAG 知识图谱 | [数据宇宙](jjt/examples/tech/) |
+| 🥃 **VINTAGE** | 历史、文学、人物 | 横向翻页相册 | [老上海 1930](jjt/examples/vintage/) |
 
-每个主题 = 独立色板 / 字体 / 节点形状 / 入场动画 / 连线风格 / 配图风格 / 推荐布局比喻。详细规格见 [SKILL.md 的 Theme Packs 章节](prezi-impress-presentation/SKILL.md#theme-packs)。
+每个主题 = 独立色板 / 字体 / 节点形状 / 入场动画 / 连线风格 / 配图风格 / 推荐布局比喻。详细规格见 [SKILL.md 的 Theme Packs 章节](jjt/SKILL.md#theme-packs)。
 
 ## 交互操作
 
@@ -124,7 +126,7 @@ AI 会：
 
 ## 完整 skill 文档
 
-[`prezi-impress-presentation/SKILL.md`](prezi-impress-presentation/SKILL.md) — 670+ 行：
+[`jjt/SKILL.md`](jjt/SKILL.md) — 670+ 行：
 
 - Agent 能力发现与 4 路径图源策略
 - 完整生成流程（大纲 → 图源 → HTML 组装 → 验证）

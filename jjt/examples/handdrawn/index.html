@@ -152,7 +152,8 @@
     z-index: 100; transition: width .6s;
   }
 
-  body.free-mode #canvas-stage { cursor: grab; }
+  #canvas-stage { position: fixed; inset: 0; }
+    body.free-mode #canvas-stage { cursor: grab; }
   body.free-mode #canvas-stage:active { cursor: grabbing; }
   body.free-mode .step { opacity: 1 !important; cursor: zoom-in; }
   body.free-mode .progress { display: none; }
@@ -242,7 +243,49 @@
   <span id="hint-script" style="display:none"><kbd>← →</kbd> · <kbd>Esc</kbd> · <kbd>滚轮退出</kbd></span>
 </div>
 
-<div id="canvas-stage"><div id="impress" data-transition-duration="1400"
+<div id="canvas-stage"><!--
+  ====================================================================
+  JJT deck — theme: handdrawn
+  Layout family: zoom-on-image
+
+    ZOOM-ON-IMAGE: hub is a giant background image (scale ≈10–15). Chapters/subs are
+    pins/markers positioned ON that image. Flow-path lines are hidden — visual
+    'connection' comes from spatial proximity on the image, not drawn lines.
+    To move a pin: edit its data-x/data-y in absolute world pixels (image-center origin).
+
+  Step anatomy (each <div class="step">):
+    id="hub|chN|overview"        // only hub / chapters / overview have IDs; subs are anonymous
+    class="step" | "step subnode" // subnode = small text-only card, ~360x240
+    data-x, data-y               // world coords of card CENTER, in pixels
+    data-scale                   // camera zoom when active. Bigger = camera farther = card looks smaller at rest
+    data-parent                  // logical parent (for flow-path lines in node-network themes)
+    data-rotate                  // optional rotation in degrees
+
+  Scale conventions in THIS deck:
+    hub:      12 — big handdrawn map; chapters look like tiny pencil dots on it
+    chapters: 1.0
+    subnodes: 0.18–0.32
+
+  Common edits (safe):
+    - Change text          → edit .tag / .title / .body inside the step
+    - Move a card          → change data-x / data-y
+    - Resize active zoom   → change data-scale (smaller = bigger card at rest)
+    - Swap an image        → replace chN.jpg or change the <img src=...>
+    - Add a chapter        → copy a chN block, increment N, give fresh data-x/data-y, add image
+    - Add a subnode        → copy any subnode, set data-parent="chN", place near chapter
+    - Delete a card        → remove the <div class="step"...> block (and any subs with data-parent=it)
+
+  DON'T touch unless you know why:
+    - The <script> block at the bottom (impress init, panzoom, dblclick detection)
+    - The #overview step (it's the 'fit-all' camera, intentionally empty)
+    - data-transition-duration on #impress (1400ms is tuned)
+    - clip-path / SVG mask defining card SHAPE (it's part of theme identity)
+
+  After editing: refresh the browser, verify (1) card sits where expected in overview,
+  (2) dblclick zoom is clean, (3) wheel returns to overview.
+  ====================================================================
+-->
+<div id="impress" data-transition-duration="1400"
      data-width="1100" data-height="700" data-perspective="1500">
 
   <!-- 起点：左下角，最大 -->
@@ -549,5 +592,6 @@
   document.addEventListener('keydown',e=>{const navKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','PageUp','PageDown','Home','End','Tab'];if(mode==='free'&&navKeys.includes(e.key))e.stopImmediatePropagation();},true);
   document.addEventListener('click',e=>{if(mode==='free'){const stepEl=e.target.closest('.step:not(#overview)');if(stepEl)e.stopImmediatePropagation();}},true);
 </script>
+<script src="../editor.js"></script>
 </body>
 </html>
