@@ -229,6 +229,8 @@
   #ch1 .node, #ch2 .node, #ch3 .node, #ch4 .node, #ch5 .node {
     box-shadow: 0 30px 80px rgba(74,53,29,0.45), 0 0 0 5px var(--bg-2), 0 0 0 8px var(--accent-2);
   }
+  /* 地图缩放模式：城市本身就是地图上的图钉，不需要额外连线 */
+  #flow-path { display: none !important; }
 </style>
 </head>
 <body>
