@@ -672,3 +672,17 @@ Predefined visual systems. Each theme is a complete bundle: color tokens, fonts,
 4. 不动 CSS / 动画 / SVG 路径绘制 / JS 逻辑
 
 未来若做"切换主题保留内容"功能：把 :root 变量、字体 link、shape clip-path、动画 keyframes 抽到独立 `theme-pack-*.css` 文件，HTML 里 `<link id="theme">`，JS 里换 href 即可。但配图风格无法切换（图片是烘焙写实，套到 cyberpunk 主题上就不搭）。
+
+## Layout pattern: zoom-on-image (Prezi 经典)
+
+When the theme uses ONE giant background image (a map, a room, an artifact) with sub-deck items at scale 1 placed AT meaningful spots ON the image, treat it as **zoom-on-image** mode:
+
+- **hub data-scale ≥ 8** (typically 10-15) — the image is the entire canvas
+- **chapters at scale 1** — they look like tiny pins/markers ON the big image when viewing hub
+- **subs at scale 0.15-0.25** — they look like dots in a pin when viewing the city
+- **Hide flow-path lines** (`#flow-path { display: none !important; }`) — the connecting lines on top of a single big image look messy. The visual "connection" is the spatial proximity on the image itself.
+- **Use two-phase camera animation** for chapter→sub transitions: pan first (300-500ms) then zoom (500-700ms). This feels more like "fly there, then dive in" than impress's default single-stage transform.
+
+Examples this pattern fits: travel route on a world map, museum tour on a floor plan, ecosystem on a microscope slide, anatomy on a body diagram.
+
+For the travel route topic specifically: hub is the world map, chapters are city pins at their geo positions on the map, subs are landmarks within each city's area.
